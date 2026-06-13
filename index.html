@@ -1,0 +1,990 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CommentIQ Studio – Pro Analytics</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #030407;
+      --panel: rgba(14,16,22,.8);
+      --panel-border: rgba(255,255,255,.08);
+      --text: #fff;
+      --text-sub: #94a3b8;
+      --soft: #cbd5e1;
+      --accent: #ff4400;
+      --accent2: #ff8c00;
+      --ag: linear-gradient(135deg,#ff4400,#ff8c00);
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --blue: #3b82f6;
+      --violet: #8b5cf6;
+      --shadow: 0 24px 60px rgba(0,0,0,.6);
+      --blur: blur(24px);
+      font-family:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    }
+    *,*::before,*::after{box-sizing:border-box;}
+    body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 5% 0%,rgba(255,68,0,.13),transparent 50vw),radial-gradient(ellipse at 95% 30%,rgba(0,100,255,.08),transparent 50vw),var(--bg);color:var(--text);line-height:1.6;}
+    button,input,select{font:inherit;}
+
+    /* HEADER */
+    header{position:sticky;top:0;z-index:30;height:60px;padding:0 clamp(16px,4vw,52px);display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--panel-border);background:rgba(3,4,7,.93);backdrop-filter:var(--blur);}
+    .brand{display:flex;align-items:center;gap:10px;}
+    .logo{width:34px;height:34px;border-radius:9px;background:var(--ag);display:grid;place-items:center;box-shadow:0 6px 20px rgba(255,68,0,.35);flex-shrink:0;}
+    .yt{width:17px;height:12px;border-radius:3px;background:#fff;position:relative;}
+    .yt::after{content:"";position:absolute;left:6px;top:2.5px;border-left:6px solid var(--accent);border-top:3.5px solid transparent;border-bottom:3.5px solid transparent;}
+    .brand h1{margin:0;font-size:17px;font-weight:800;letter-spacing:-.4px;}
+    .brand h1 span{color:var(--accent2);}
+    .badge-pro{padding:2px 7px;border-radius:5px;font-size:10px;font-weight:800;letter-spacing:.05em;background:rgba(255,68,0,.15);color:var(--accent2);border:1px solid rgba(255,68,0,.3);}
+    .top-actions{display:flex;align-items:center;gap:10px;}
+    .api-state{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text-sub);}
+    .dot{width:7px;height:7px;border-radius:50%;background:var(--warning);box-shadow:0 0 6px currentColor;flex-shrink:0;}
+    .dot.ready{background:var(--success);}
+    select{height:33px;border:1px solid var(--panel-border);background:rgba(0,0,0,.5);color:var(--text);outline:none;padding:0 8px;font-size:12px;border-radius:7px;cursor:pointer;}
+    select:focus{border-color:var(--accent);}
+    .btn-api{height:33px;border:1px solid var(--panel-border);color:var(--text-sub);background:rgba(255,255,255,.04);cursor:pointer;padding:0 12px;font-weight:600;font-size:12px;border-radius:7px;display:inline-flex;align-items:center;gap:6px;transition:all .2s;}
+    .btn-api:hover{color:var(--text);background:rgba(255,255,255,.09);}
+
+    /* MAIN */
+    main{width:min(1240px,calc(100% - 28px));margin:24px auto 72px;}
+
+    /* STUDIO */
+    .studio{border:1px solid var(--panel-border);border-radius:16px;background:var(--panel);backdrop-filter:var(--blur);box-shadow:var(--shadow);padding:clamp(18px,3vw,26px);}
+
+    /* TABS */
+    .tabs{display:flex;gap:6px;margin-bottom:20px;border-bottom:1px solid var(--panel-border);padding-bottom:14px;overflow-x:auto;scrollbar-width:none;}
+    .tabs::-webkit-scrollbar{display:none;}
+    .tab{background:transparent;border:1px solid transparent;color:var(--text-sub);height:36px;padding:0 14px;border-radius:8px;white-space:nowrap;font-size:13px;font-weight:600;cursor:pointer;transition:all .18s;display:inline-flex;align-items:center;gap:6px;}
+    .tab:hover{color:var(--text);background:rgba(255,255,255,.05);}
+    .tab.active{background:rgba(255,68,0,.12);color:var(--accent);border-color:rgba(255,68,0,.3);}
+
+    /* SEARCH */
+    .search-row{display:grid;grid-template-columns:1fr auto;gap:10px;}
+    .url-input{width:100%;height:48px;border:1px solid var(--panel-border);background:rgba(0,0,0,.35);color:var(--text);outline:none;padding:0 16px;font-size:15px;border-radius:10px;transition:border-color .2s,box-shadow .2s;}
+    .url-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,68,0,.14);}
+    .btn-primary{height:48px;border:none;background:var(--ag);color:#fff;cursor:pointer;padding:0 22px;font-weight:800;font-size:14px;border-radius:10px;display:inline-flex;align-items:center;gap:8px;box-shadow:0 8px 24px rgba(255,68,0,.28);transition:all .2s;text-shadow:0 1px 2px rgba(0,0,0,.2);white-space:nowrap;}
+    .btn-primary:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 12px 30px rgba(255,68,0,.4);}
+    .btn-primary:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none;}
+    @media(max-width:560px){.search-row{grid-template-columns:1fr;}.btn-primary{width:100%;justify-content:center;}}
+
+    /* API PANEL */
+    .api-panel{display:none;margin-top:14px;border:1px solid rgba(255,68,0,.2);background:rgba(255,68,0,.04);border-radius:12px;padding:18px 20px;}
+    .api-panel.open{display:block;animation:slideDown .2s ease;}
+    .api-panel-head{display:flex;align-items:center;gap:9px;margin-bottom:5px;}
+    .api-panel-head h4{margin:0;font-size:14px;font-weight:700;}
+    .api-help{font-size:12px;color:var(--text-sub);margin-bottom:14px;line-height:1.55;}
+    .api-row{display:grid;grid-template-columns:1fr 1fr auto auto;gap:9px;}
+    .api-input{height:42px;border:1px solid var(--panel-border);background:rgba(0,0,0,.4);color:var(--text);outline:none;padding:0 12px;font-size:13px;border-radius:8px;transition:border-color .2s;width:100%;}
+    .api-input:focus{border-color:var(--accent);}
+    .btn-save{height:42px;border:none;background:var(--ag);color:#fff;cursor:pointer;padding:0 16px;font-weight:700;font-size:13px;border-radius:8px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;}
+    .btn-clear{height:42px;border:1px solid var(--panel-border);background:rgba(255,255,255,.05);color:var(--text-sub);cursor:pointer;padding:0 14px;font-size:13px;border-radius:8px;white-space:nowrap;transition:all .2s;}
+    .btn-clear:hover{background:rgba(239,68,68,.1);color:#fca5a5;border-color:rgba(239,68,68,.3);}
+    @media(max-width:640px){.api-row{grid-template-columns:1fr 1fr;}}
+
+    /* STATUS */
+    .status-bar{margin-top:14px;display:flex;align-items:center;gap:9px;min-height:28px;}
+    .spinner{width:15px;height:15px;border:2px solid rgba(255,68,0,.25);border-top-color:var(--accent);border-radius:50%;animation:spin .65s linear infinite;flex-shrink:0;display:none;}
+    .spinner.active{display:block;}
+    @keyframes spin{to{transform:rotate(360deg);}}
+    .status-text{color:var(--soft);font-size:13px;font-weight:500;}
+    .status-text.err{color:var(--danger);}
+
+    /* ERROR BANNER */
+    .err-banner{display:none;margin-top:12px;padding:12px 16px;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);border-radius:10px;color:#fca5a5;font-size:13px;gap:10px;align-items:flex-start;}
+    .err-banner.on{display:flex;animation:slideDown .2s ease;}
+    .err-close{margin-left:auto;background:none;border:none;color:#fca5a5;font-size:17px;cursor:pointer;padding:0 2px;line-height:1;}
+
+    @keyframes slideDown{from{opacity:0;transform:translateY(-5px);}to{opacity:1;transform:translateY(0);}}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+    /* RESULTS */
+    #resultsContainer{margin-top:24px;display:grid;gap:20px;}
+    #resultsContainer > *{animation:fadeUp .35s ease both;}
+
+    /* SCORECARD */
+    .scorecard{border:1px solid var(--panel-border);border-radius:16px;background:var(--panel);backdrop-filter:var(--blur);padding:22px 28px;display:flex;align-items:center;gap:28px;flex-wrap:wrap;}
+    .score-ring{position:relative;flex-shrink:0;}
+    .score-ring svg{transform:rotate(-90deg);}
+    .ring-bg{fill:none;stroke:rgba(255,255,255,.07);stroke-width:9;}
+    .ring-fg{fill:none;stroke-width:9;stroke-linecap:round;transition:stroke-dashoffset 1.2s cubic-bezier(.4,0,.2,1);}
+    .score-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+    .score-num{font-size:28px;font-weight:900;line-height:1;}
+    .score-lbl{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--text-sub);margin-top:2px;}
+    .scorecard-info{flex:1;min-width:200px;}
+    .scorecard-info h3{margin:0 0 6px;font-size:16px;font-weight:800;}
+    .scorecard-info p{margin:0 0 14px;color:var(--soft);font-size:13px;line-height:1.55;}
+    .score-tags{display:flex;flex-wrap:wrap;gap:6px;}
+    .score-tag{padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700;border:1px solid;}
+    .score-tag.good{background:rgba(16,185,129,.12);color:var(--success);border-color:rgba(16,185,129,.3);}
+    .score-tag.warn{background:rgba(245,158,11,.12);color:var(--warning);border-color:rgba(245,158,11,.3);}
+    .score-tag.bad{background:rgba(239,68,68,.12);color:var(--danger);border-color:rgba(239,68,68,.3);}
+
+    /* METRIC GRID */
+    .metric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:13px;}
+    .metric{padding:18px 20px;border:1px solid var(--panel-border);border-radius:14px;background:var(--panel);backdrop-filter:var(--blur);}
+    .metric strong{display:block;font-size:28px;font-weight:900;line-height:1;margin-bottom:5px;}
+    .metric span{display:block;color:var(--soft);font-size:12px;font-weight:700;}
+    .metric small{color:var(--text-sub);font-size:11px;}
+    .m-hl{background:var(--ag);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+
+    /* GRID-2 */
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+    @media(max-width:860px){.grid-2{grid-template-columns:1fr;}}
+
+    /* PANEL */
+    .panel{padding:22px 24px;border:1px solid var(--panel-border);border-radius:16px;background:var(--panel);backdrop-filter:var(--blur);}
+    .panel-title{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--panel-border);padding-bottom:13px;margin-bottom:16px;gap:10px;}
+    .panel-title h3{margin:0;font-size:15px;font-weight:700;}
+    .panel-action{height:30px;border:1px solid var(--panel-border);background:rgba(255,255,255,.05);color:var(--text-sub);cursor:pointer;padding:0 10px;font-size:11px;font-weight:600;border-radius:6px;display:inline-flex;align-items:center;gap:5px;transition:all .18s;white-space:nowrap;}
+    .panel-action:hover{background:rgba(255,255,255,.1);color:var(--text);}
+    .panel-action.copied{background:rgba(16,185,129,.15);color:var(--success);border-color:rgba(16,185,129,.3);}
+
+    /* CARDS */
+    .card-list{display:grid;gap:12px;}
+    .card{border:1px solid var(--panel-border);border-radius:12px;background:rgba(0,0,0,.2);padding:16px 18px;transition:border-color .18s;}
+    .card:hover{border-color:rgba(255,255,255,.14);}
+    .card-row{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;}
+    .card-title{font-size:14px;color:var(--accent);font-weight:700;line-height:1.4;}
+    .card-text{color:var(--soft);font-size:13px;line-height:1.6;}
+    .idea-score{flex-shrink:0;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:800;background:rgba(255,68,0,.14);color:var(--accent2);border:1px solid rgba(255,68,0,.3);}
+    .idea-score.high{background:rgba(16,185,129,.14);color:var(--success);border-color:rgba(16,185,129,.3);}
+    .copy-title-btn{margin-top:8px;height:26px;border:1px solid var(--panel-border);background:rgba(255,255,255,.04);color:var(--text-sub);cursor:pointer;padding:0 9px;font-size:11px;border-radius:6px;display:inline-flex;align-items:center;gap:5px;transition:all .18s;}
+    .copy-title-btn:hover{background:rgba(255,255,255,.09);color:var(--text);}
+    .copy-title-btn.copied{color:var(--success);}
+    .quote-box{margin-top:10px;padding:11px 14px;background:rgba(255,255,255,.02);border-left:3px solid rgba(255,68,0,.45);border-radius:0 6px 6px 0;font-size:12px;color:var(--text-sub);line-height:1.55;font-style:italic;}
+    .ev-label{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-sub);margin-top:12px;margin-bottom:4px;font-weight:700;display:flex;align-items:center;gap:6px;}
+    .ev-label::before{content:"";display:inline-block;width:3px;height:10px;background:var(--accent);border-radius:2px;opacity:.65;}
+
+    /* WORD CLOUD */
+    .wordcloud-wrap{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:6px 0;}
+    .wc-word{border-radius:6px;padding:4px 10px;font-weight:700;cursor:default;transition:transform .15s;display:inline-block;}
+    .wc-word:hover{transform:scale(1.08);}
+
+    /* BAR CHART */
+    .chart-container{display:grid;gap:10px;margin-top:10px;}
+    .bar-row{display:grid;grid-template-columns:minmax(70px,130px) 1fr 42px;gap:9px;align-items:center;}
+    .bar-label{font-size:11px;color:var(--soft);text-align:right;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    .bar-track{height:7px;background:rgba(255,255,255,.05);border-radius:4px;overflow:hidden;}
+    .bar-fill{height:100%;border-radius:4px;width:0;transition:width 1.1s cubic-bezier(.4,0,.2,1);}
+    .bar-val{font-size:11px;font-weight:700;text-align:right;}
+
+    /* SNS PANEL */
+    .sns-tabs{display:flex;gap:6px;margin-bottom:14px;}
+    .sns-tab{height:30px;border:1px solid var(--panel-border);background:transparent;color:var(--text-sub);cursor:pointer;padding:0 12px;font-size:12px;font-weight:600;border-radius:7px;transition:all .18s;}
+    .sns-tab.active{background:rgba(255,68,0,.12);color:var(--accent);border-color:rgba(255,68,0,.3);}
+    .sns-content{background:rgba(0,0,0,.25);border:1px solid var(--panel-border);border-radius:10px;padding:14px 16px;font-size:13px;color:var(--soft);line-height:1.7;white-space:pre-wrap;min-height:90px;}
+    .sns-actions{display:flex;gap:8px;margin-top:10px;}
+
+    /* VIDEO ITEM */
+    .video-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--panel-border);}
+    .video-item:last-child{border-bottom:none;}
+    .v-thumb{width:108px;aspect-ratio:16/9;background-size:cover;background-position:center;border-radius:6px;flex-shrink:0;background-color:rgba(255,255,255,.05);}
+    .v-info{flex:1;min-width:0;}
+    .v-info h4{margin:0 0 3px;font-size:13px;color:var(--text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4;}
+    .v-info p{margin:0 0 2px;font-size:11px;color:var(--text-sub);}
+
+    /* CHIP */
+    .chip{display:inline-flex;align-items:center;padding:4px 10px;border-radius:20px;background:rgba(255,255,255,.06);color:var(--soft);font-size:12px;margin:4px 4px 0 0;border:1px solid var(--panel-border);}
+
+    /* EXPORT BAR */
+    .export-bar{display:flex;justify-content:flex-end;gap:8px;}
+    .btn-export{height:34px;border:1px solid var(--panel-border);background:rgba(255,255,255,.05);color:var(--text-sub);cursor:pointer;padding:0 14px;font-size:12px;font-weight:600;border-radius:8px;display:inline-flex;align-items:center;gap:6px;transition:all .18s;}
+    .btn-export:hover{background:rgba(255,255,255,.1);color:var(--text);}
+    .btn-export.copied{background:rgba(16,185,129,.15);color:var(--success);}
+
+    @media(max-width:768px){.brand h1{font-size:15px;}.badge-pro{display:none;}#apiLabel{display:none;}}
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo"><div class="yt"></div></div>
+    <h1>Comment<span>IQ</span></h1>
+    <span class="badge-pro">PRO</span>
+  </div>
+  <div class="top-actions">
+    <select id="uiLangSelect">
+      <option value="ja">&#x1F1EF;&#x1F1F5; 日本語</option>
+      <option value="en">&#x1F1FA;&#x1F1F8; English</option>
+      <option value="es">&#x1F1EA;&#x1F1F8; Español</option>
+      <option value="ko">&#x1F1F0;&#x1F1F7; 한국어</option>
+    </select>
+    <span class="api-state"><span id="apiDot" class="dot"></span><span id="apiLabel">API未設定</span></span>
+    <button class="btn-api" id="apiToggleBtn">&#9881;&#65039; <span id="apiToggleTxt">API設定</span></button>
+  </div>
+</header>
+
+<main>
+  <section class="studio">
+    <div class="tabs" id="modeTabs">
+      <button class="tab active" data-mode="comment" id="tabComment">&#x1F4AC; コメント深掘り</button>
+      <button class="tab" data-mode="keyword" id="tabKeyword">&#x1F50D; キーワード分析</button>
+      <button class="tab" data-mode="channel" id="tabChannel">&#x1F3AF; チャンネル戦略</button>
+    </div>
+    <div class="search-row">
+      <input id="urlInput" class="url-input" type="text" placeholder="分析したい動画のYouTube URL">
+      <button id="analyzeBtn" class="btn-primary" type="button"><span id="analyzeBtnTxt">&#x2728; 分析を実行</span></button>
+    </div>
+
+    <div id="apiPanel" class="api-panel">
+      <div class="api-panel-head"><span style="font-size:17px">&#x1F511;</span><h4 id="apiPanelTitle">APIキー設定（ブラウザ内にのみ保存）</h4></div>
+      <p class="api-help" id="apiHelpTxt">YouTube Data API v3 と Groq API（無料）が必要です。キーはこのブラウザのローカルストレージにのみ保存されます。</p>
+      <div class="api-row">
+        <input id="ytApiInput" class="api-input" type="password" placeholder="YouTube Data API Key (AIza...)">
+        <input id="llmApiInput" class="api-input" type="password" placeholder="Groq API Key (gsk_...)">
+        <button id="saveApiBtn" class="btn-save" type="button">&#x1F4BE; <span id="saveTxt">保存</span></button>
+        <button id="clearApiBtn" class="btn-clear" type="button">&#x1F5D1; <span id="clearTxt">削除</span></button>
+      </div>
+    </div>
+
+    <div id="errBanner" class="err-banner">
+      <span style="font-size:15px;flex-shrink:0">&#x26A0;&#xFE0F;</span>
+      <span id="errText"></span>
+      <button class="err-close" id="errClose">&#x00D7;</button>
+    </div>
+    <div class="status-bar">
+      <div id="spinner" class="spinner"></div>
+      <div id="statusTxt" class="status-text">URLを入力して分析を開始してください。</div>
+    </div>
+  </section>
+
+  <div id="resultsContainer"></div>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+let mode = "comment", lang = localStorage.getItem("ciq_lang") || "ja";
+
+/* ===== LOCALES ===== */
+const L = {
+  ja:{
+    ui:{
+      tab:["&#x1F4AC; コメント深掘り","&#x1F50D; キーワード分析","&#x1F3AF; チャンネル戦略"],
+      btn:"&#x2728; 分析を実行", apiTitle:"APIキー設定（ブラウザ内にのみ保存）",
+      apiHelp:"YouTube Data API v3 と Groq API（無料）が必要です。キーはこのブラウザのローカルストレージにのみ保存されます。",
+      save:"&#x1F4BE; 保存", clear:"&#x1F5D1; 削除",
+      apiReady:"API接続OK", apiMissing:"API未設定", apiToggle:"API設定",
+      init:"URLを入力して分析を開始してください。",
+      ph:{comment:"分析したい動画のYouTube URL",keyword:"検索キーワード (例: ルーティン Vlog)",channel:"チャンネルURL または @ハンドル名"}
+    },
+    res:{
+      fetched:"取得コメント数", strategies:"AI企画案", sentiment:"感情分布",
+      motives:"&#x1F9E0; 視聴者のリアルな視聴動機", demo:"&#x1F465; 推定年代層分布",
+      gaps:"&#x26A1; ガチの不満・ツッコミ", gapEv:"根拠コメント",
+      ideas:"&#x1F525; クリックされる企画案", ideaEv:"発想元コメント",
+      maxRatio:"最大 再生/登録者 倍率", analyzed:"分析動画数",
+      market:"&#x1F30A; 市場インサイト", blue:"&#x1F4A1; ブルーオーシャン企画", red:"&#x26A0;&#xFE0F; レッドオーシャン（避けるべき）",
+      anomaly:"&#x1F4C8; 異常値（高バズ動画）", ratio:"倍率", views:"再生", subs:"登録者数", avgViews:"平均再生数",
+      health:"AIチャンネル診断", chStrategy:"&#x1F3AF; チャンネル戦略と次の一手",
+      chStatus:"&#x1F4CA; 現状分析", stagnation:"&#x267B;&#xFE0F; マンネリ化の兆候", newFormat:"&#x1F4A1; 新フォーマット案",
+      recentPerf:"&#x1F4CB; 直近の動画パフォーマンス", buzzScore:"バズスコア",
+      wordsTitle:"&#x1F3F7;&#xFE0F; コメント頻出ワード",
+      copyTitle:"タイトルをコピー", copyIdea:"企画案をコピー", copied:"コピー済み ✓", exportBtn:"&#x1F4CB; レポートをコピー"
+    },
+    chart:{
+      positive:"好意・共感", request:"要望・質問", friction:"不満・批判", neutral:"中立・その他",
+      young:"10代-20代", middle:"30代-40代", senior:"50代以上",
+      saturation:"市場の飽和度（低いほどチャンス）", opportunity:"新規参入のおすすめ度",
+      stagnationRisk:"マンネリ化リスク", retention:"コアファンの熱量"
+    }
+  },
+  en:{
+    ui:{
+      tab:["&#x1F4AC; Deep Comment Analysis","&#x1F50D; Keyword Demand","&#x1F3AF; Channel Strategy"],
+      btn:"&#x2728; Run Analysis", apiTitle:"API Key Settings (Saved locally)",
+      apiHelp:"YouTube Data API v3 and Groq API (free) are required. Keys are stored only in your browser.",
+      save:"&#x1F4BE; Save", clear:"&#x1F5D1; Clear",
+      apiReady:"API Ready", apiMissing:"API Not Set", apiToggle:"API Setup",
+      init:"Enter a URL or keyword to start.",
+      ph:{comment:"YouTube video URL to analyze",keyword:"Search keyword (e.g. Routine Vlog)",channel:"Channel URL or handle (e.g. @youtube)"}
+    },
+    res:{
+      fetched:"Comments Fetched", strategies:"AI Strategies", sentiment:"Sentiment Balance",
+      motives:"&#x1F9E0; Real Viewer Motives", demo:"&#x1F465; Estimated Demographics",
+      gaps:"&#x26A1; Real Complaints & Friction", gapEv:"Evidence Comment",
+      ideas:"&#x1F525; Highly Clickable Ideas", ideaEv:"Inspiration Comment",
+      maxRatio:"Max View/Sub Ratio", analyzed:"Videos Analyzed",
+      market:"&#x1F30A; Market Insights", blue:"&#x1F4A1; Blue Ocean Ideas", red:"&#x26A0;&#xFE0F; Red Oceans to Avoid",
+      anomaly:"&#x1F4C8; Anomaly Detection", ratio:"Ratio", views:"Views", subs:"Subscribers", avgViews:"Avg Views",
+      health:"AI Channel Health", chStrategy:"&#x1F3AF; Channel Strategy",
+      chStatus:"&#x1F4CA; Current Status", stagnation:"&#x267B;&#xFE0F; Stagnation Signs", newFormat:"&#x1F4A1; New Format Ideas",
+      recentPerf:"&#x1F4CB; Recent Performance", buzzScore:"Buzz Score",
+      wordsTitle:"&#x1F3F7;&#xFE0F; Comment Keywords",
+      copyTitle:"Copy Title", copyIdea:"Copy Plan", copied:"Copied ✓", exportBtn:"&#x1F4CB; Copy Report"
+    },
+    chart:{
+      positive:"Positive/Empathy", request:"Requests/Q&A", friction:"Complaints", neutral:"Neutral/Other",
+      young:"Teens-20s", middle:"30s-40s", senior:"50s+",
+      saturation:"Market Saturation (Lower=Better)", opportunity:"Entry Recommendation",
+      stagnationRisk:"Stagnation Risk", retention:"Core Fan Retention"
+    }
+  },
+  ko:{
+    ui:{
+      tab:["&#x1F4AC; 댓글 심층 분석","&#x1F50D; 키워드 수요","&#x1F3AF; 채널 전략"],
+      btn:"&#x2728; 분석 실행", apiTitle:"API 키 설정 (로컬 저장)",
+      apiHelp:"YouTube Data API v3와 Groq API가 필요합니다.",
+      save:"&#x1F4BE; 저장", clear:"&#x1F5D1; 삭제",
+      apiReady:"API 연결됨", apiMissing:"API 미설정", apiToggle:"API 설정",
+      init:"URL을 입력하여 분석을 시작하세요.",
+      ph:{comment:"분석할 YouTube 영상 URL",keyword:"검색 키워드",channel:"채널 URL 또는 핸들"}
+    },
+    res:{
+      fetched:"수집된 댓글", strategies:"AI 전략", sentiment:"감정 분포",
+      motives:"&#x1F9E0; 시청자의 진짜 동기", demo:"&#x1F465; 추정 연령대",
+      gaps:"&#x26A1; 진짜 불만", gapEv:"근거 댓글",
+      ideas:"&#x1F525; 클릭 기획안", ideaEv:"발상 댓글",
+      maxRatio:"최대 조회/구독 비율", analyzed:"분석 영상 수",
+      market:"&#x1F30A; 시장 인사이트", blue:"&#x1F4A1; 블루오션 기획", red:"&#x26A0;&#xFE0F; 레드오션",
+      anomaly:"&#x1F4C8; 이상치 탐지", ratio:"비율", views:"조회수", subs:"구독자", avgViews:"평균 조회수",
+      health:"AI 채널 진단", chStrategy:"&#x1F3AF; 채널 전략",
+      chStatus:"&#x1F4CA; 현황 분석", stagnation:"&#x267B;&#xFE0F; 매너리즘 징후", newFormat:"&#x1F4A1; 새 포맷 제안",
+      recentPerf:"&#x1F4CB; 최근 영상", buzzScore:"버즈 스코어",
+      wordsTitle:"&#x1F3F7;&#xFE0F; 키워드",
+      copyTitle:"제목 복사", copyIdea:"기획안 복사", copied:"복사됨 ✓", exportBtn:"&#x1F4CB; 리포트 복사"
+    },
+    chart:{
+      positive:"긍정·공감", request:"요청·질문", friction:"불만·비판", neutral:"중립·기타",
+      young:"10대-20대", middle:"30대-40대", senior:"50대 이상",
+      saturation:"시장 포화도", opportunity:"신규 진입 추천도",
+      stagnationRisk:"매너리즘 위험도", retention:"코어 팬 유지율"
+    }
+  },
+  es:{
+    ui:{
+      tab:["&#x1F4AC; Análisis Profundo","&#x1F50D; Demanda de Palabras","&#x1F3AF; Estrategia de Canal"],
+      btn:"&#x2728; Ejecutar Análisis", apiTitle:"Configuración de API (Guardado local)",
+      apiHelp:"Se requieren YouTube Data API v3 y Groq API.",
+      save:"&#x1F4BE; Guardar", clear:"&#x1F5D1; Borrar",
+      apiReady:"API Lista", apiMissing:"API No Config.", apiToggle:"Config. API",
+      init:"Introduce una URL para comenzar.",
+      ph:{comment:"URL de YouTube del video",keyword:"Palabra clave (ej. Rutina Vlog)",channel:"URL del canal o Handle"}
+    },
+    res:{
+      fetched:"Comentarios", strategies:"Estrategias IA", sentiment:"Balance Sentimiento",
+      motives:"&#x1F9E0; Motivos Reales", demo:"&#x1F465; Demografía Estimada",
+      gaps:"&#x26A1; Quejas Reales", gapEv:"Comentario Evidencia",
+      ideas:"&#x1F525; Ideas Virales", ideaEv:"Comentario Origen",
+      maxRatio:"Ratio Máx. Vistas/Subs", analyzed:"Videos Analizados",
+      market:"&#x1F30A; Insights de Mercado", blue:"&#x1F4A1; Océano Azul", red:"&#x26A0;&#xFE0F; Océano Rojo",
+      anomaly:"&#x1F4C8; Detección Anomalías", ratio:"Ratio", views:"Vistas", subs:"Suscriptores", avgViews:"Vistas Promedio",
+      health:"Salud del Canal IA", chStrategy:"&#x1F3AF; Estrategia del Canal",
+      chStatus:"&#x1F4CA; Estado Actual", stagnation:"&#x267B;&#xFE0F; Estancamiento", newFormat:"&#x1F4A1; Nuevos Formatos",
+      recentPerf:"&#x1F4CB; Rendimiento Reciente", buzzScore:"Buzz Score",
+      wordsTitle:"&#x1F3F7;&#xFE0F; Palabras Clave",
+      copyTitle:"Copiar Título", copyIdea:"Copiar Plan", copied:"Copiado ✓", exportBtn:"&#x1F4CB; Copiar Reporte"
+    },
+    chart:{
+      positive:"Positivo/Empatía", request:"Peticiones", friction:"Quejas", neutral:"Neutral",
+      young:"Adolescentes-20s", middle:"30s-40s", senior:"50s+",
+      saturation:"Saturación (Menor=Mejor)", opportunity:"Recomendación Entrada",
+      stagnationRisk:"Riesgo Estancamiento", retention:"Retención Fans"
+    }
+  }
+};
+
+/* ===== HELPERS ===== */
+const tl = () => L[lang];
+function esc(s){ if(!s) return ""; return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c])); }
+function setStatus(txt,isErr=false){ $("statusTxt").textContent=txt; $("statusTxt").className="status-text"+(isErr?" err":""); }
+function setLoading(on){ $("spinner").classList.toggle("active",on); $("analyzeBtn").disabled=on; }
+function showError(msg){ $("errText").textContent=msg; $("errBanner").classList.add("on"); }
+function getKeys(){ return{yt:localStorage.getItem("ciq_yt")||"",llm:localStorage.getItem("ciq_llm")||""}; }
+
+function barChart(obj,colorMap,def="var(--blue)"){
+  const ch=tl().chart;
+  return '<div class="chart-container">'+Object.entries(obj).map(([k,v])=>{
+    const c=colorMap[k]||def, lbl=ch[k]||k;
+    return '<div class="bar-row"><span class="bar-label" title="'+esc(lbl)+'">'+esc(lbl)+'</span><div class="bar-track"><div class="bar-fill" style="width:'+Number(v)+'%;background:'+c+'"></div></div><span class="bar-val" style="color:'+c+'">'+Number(v)+'%</span></div>';
+  }).join('')+'</div>';
+}
+
+function scoreRing(score,color){
+  const r=44,circ=2*Math.PI*r,offset=circ*(1-score/100);
+  return '<div class="score-ring"><svg width="104" height="104" viewBox="0 0 104 104"><circle class="ring-bg" cx="52" cy="52" r="'+r+'"/><circle class="ring-fg" cx="52" cy="52" r="'+r+'" stroke="'+color+'" stroke-dasharray="'+circ+'" stroke-dashoffset="'+offset+'"/></svg><div class="score-center"><span class="score-num" style="color:'+color+'">'+score+'</span><span class="score-lbl">'+tl().res.buzzScore+'</span></div></div>';
+}
+
+function wordCloud(words){
+  if(!words||!words.length) return "";
+  const colors=["var(--accent)","var(--accent2)","var(--blue)","var(--violet)","var(--success)","var(--warning)","var(--soft)"];
+  const sizes=[20,18,16,15,14,13,13,12,12,12];
+  return '<div class="wordcloud-wrap">'+words.map((w,i)=>{
+    const sz=sizes[Math.min(i,sizes.length-1)], c=colors[i%colors.length];
+    return '<span class="wc-word" style="font-size:'+sz+'px;color:'+c+'">'+esc(w)+'</span>';
+  }).join('')+'</div>';
+}
+
+function copyText(text,btn){
+  navigator.clipboard.writeText(text).then(()=>{
+    const orig=btn.innerHTML; btn.classList.add("copied"); btn.innerHTML="&#x2713; Copied";
+    setTimeout(()=>{ btn.innerHTML=orig; btn.classList.remove("copied"); },2000);
+  });
+}
+
+window.copyText=copyText;
+
+function exportReport(txt,btn){ navigator.clipboard.writeText(txt).then(()=>{ const o=btn.innerHTML; btn.classList.add("copied"); btn.innerHTML="&#x2713; コピーしました"; setTimeout(()=>{ btn.innerHTML=o; btn.classList.remove("copied"); },2500); }); }
+window.exportReport=exportReport;
+
+/* ===== GROQ API ===== */
+async function groqAI(prompt,schema,apiKey){
+  const langName={ja:"Japanese",en:"English",ko:"Korean",es:"Spanish"}[lang]||"Japanese";
+  const sys=`You are a ruthless, data-driven YouTube strategist. Your job is to find sharp, NON-OBVIOUS insights.
+
+STRICT RULES:
+1. "evidence" = always an ARRAY of 2-3 EXACT raw comment strings. Copy verbatim, never paraphrase.
+2. "gaps" = real unmet needs / complaints ONLY. Never put positive or neutral comments here.
+3. ideas/titles = completely NEW video concepts inspired by the comments, NOT sequels or "part 2" of the same video.
+4. Generate EXACTLY the number of items shown in the schema (5 gaps, 6 ideas, etc). Never less.
+5. ALL text values in ${langName}. JSON keys stay in English.
+6. word_cloud = 12-16 emotionally charged or frequently used words from comments.
+7. buzz_score = integer 0-100 (engagement potential + emotional intensity).
+8. viewer_segments = distinct sub-groups of viewers with different motivations.
+9. content_gaps = topics the audience is asking about that the video DIDN'T cover.
+10. retention_signals = comments revealing where viewers felt the video was too long, boring, or could have ended.
+
+Return ONLY valid JSON.\n${schema}`;
+  const res=await fetch("https://api.groq.com/openai/v1/chat/completions",{
+    method:"POST",
+    headers:{"Authorization":"Bearer "+apiKey,"Content-Type":"application/json"},
+    body:JSON.stringify({model:"llama-3.3-70b-versatile",messages:[{role:"system",content:sys},{role:"user",content:prompt}],response_format:{type:"json_object"},temperature:0.55})
+  });
+  if(!res.ok){const e=await res.json();throw new Error("Groq API Error: "+(e.error?.message||"unknown"));}
+  const d=await res.json();
+  return JSON.parse(d.choices[0].message.content);
+}
+
+/* ===== COMMENT ANALYSIS ===== */
+async function analyzeComment(url,keys){
+  const videoId=url.match(/(?:v=|\/)([0-9A-Za-z_-]{11}).*/)?.[1];
+  if(!videoId) throw new Error("無効なYouTube URLです。");
+  setStatus("コメントを取得中... 🔍");
+  const comments=[],likes=[];
+  let pageToken="";
+  for(let i=0;i<10;i++){
+    const res=await fetch("https://www.googleapis.com/youtube/v3/commentThreads?key="+keys.yt+"&videoId="+videoId+"&part=snippet&maxResults=100&textFormat=plainText&order=relevance&pageToken="+pageToken);
+    if(!res.ok) break;
+    const d=await res.json();
+    d.items?.forEach(item=>{ const s=item.snippet.topLevelComment.snippet; comments.push(s.textDisplay); likes.push(parseInt(s.likeCount)||0); });
+    if(!d.nextPageToken) break;
+    pageToken=d.nextPageToken;
+  }
+  if(!comments.length) throw new Error("コメントが見つかりませんでした。");
+  let paired=comments.map((c,i)=>({c,l:likes[i]})).filter(x=>x.c.length>8&&x.c.length<400);
+  paired.sort((a,b)=>b.l-a.l);
+  const sample=[...paired.slice(0,60),...paired.slice(60).sort(()=>Math.random()-.5).slice(0,200)].map(x=>x.c);
+  const text=sample.join("\n---\n").slice(0,13000);
+  setStatus(comments.length+"件のコメントをAIが深層分析中... 🤖");
+
+  const schema=`{
+  "buzz_score": 72,
+  "buzz_summary": "One sharp sentence on why this video resonates",
+  "buzz_tags": ["tag1","tag2","tag3","tag4"],
+  "word_cloud": ["word1","word2","word3","word4","word5","word6","word7","word8","word9","word10","word11","word12"],
+  "audience_analysis": {
+    "psychological_motives": "The real, specific reason viewers watched — not generic",
+    "sentiment_distribution": {"positive":40,"request":20,"friction":10,"neutral":30},
+    "demographic_distribution": {"young":50,"middle":30,"senior":20}
+  },
+  "viewer_segments": [
+    {"segment":"Segment name","size_pct":40,"motive":"What drives this group specifically","evidence":["exact comment 1","exact comment 2"]},
+    {"segment":"Segment name","size_pct":35,"motive":"What drives this group specifically","evidence":["exact comment 1","exact comment 2"]},
+    {"segment":"Segment name","size_pct":25,"motive":"What drives this group specifically","evidence":["exact comment 1"]}
+  ],
+  "content_gaps": [
+    {"gap":"Topic the audience asked about that the video didn't cover","demand":"Why viewers want this","evidence":["exact comment 1","exact comment 2"]},
+    {"gap":"Another unmet topic","demand":"Why viewers want this","evidence":["exact comment 1","exact comment 2"]},
+    {"gap":"Another unmet topic","demand":"Why viewers want this","evidence":["exact comment 1"]}
+  ],
+  "retention_signals": [
+    {"signal":"Where viewers felt the pacing dropped or content was redundant","type":"drop/skip/too_long","evidence":["exact comment"]},
+    {"signal":"What viewers wish was shorter or cut","type":"drop/skip/too_long","evidence":["exact comment"]}
+  ],
+  "gaps": [
+    {"issue":"Specific unmet need or complaint #1","evidence":["exact comment 1","exact comment 2"]},
+    {"issue":"Specific unmet need or complaint #2","evidence":["exact comment 1","exact comment 2"]},
+    {"issue":"Specific unmet need or complaint #3","evidence":["exact comment 1","exact comment 2"]},
+    {"issue":"Specific unmet need or complaint #4","evidence":["exact comment 1"]},
+    {"issue":"Specific unmet need or complaint #5","evidence":["exact comment 1"]}
+  ],
+  "ideas": [
+    {"title":"Brand-new video title (NOT a sequel or part 2)","angle":"Why this angle drives clicks","hook":"The specific emotional trigger or curiosity gap","evidence":["exact comment 1","exact comment 2"],"score":92},
+    {"title":"Brand-new video title","angle":"Why this angle drives clicks","hook":"Emotional trigger","evidence":["exact comment 1","exact comment 2"],"score":88},
+    {"title":"Brand-new video title","angle":"Why this angle drives clicks","hook":"Emotional trigger","evidence":["exact comment 1","exact comment 2"],"score":85},
+    {"title":"Brand-new video title","angle":"Why this angle drives clicks","hook":"Emotional trigger","evidence":["exact comment 1"],"score":80},
+    {"title":"Brand-new video title","angle":"Why this angle drives clicks","hook":"Emotional trigger","evidence":["exact comment 1"],"score":75},
+    {"title":"Brand-new video title","angle":"Why this angle drives clicks","hook":"Emotional trigger","evidence":["exact comment 1"],"score":70}
+  ]
+}`;
+
+  const prompt=`Analyze these YouTube comments deeply. Find NON-OBVIOUS patterns.
+
+KEY REQUIREMENT FOR IDEAS: Generate 6 completely NEW video concepts that are INSPIRED BY the comments but are NOT sequels, continuations, or repeats of the same video. Think: what other topics does this audience clearly want based on what they say?
+
+[COMMENTS — ${comments.length} total, showing top ${sample.length}]
+${text}`;
+
+  const result=await groqAI(prompt,schema,keys.llm);
+  const r=tl().res;
+  const sentColors={positive:"var(--success)",request:"var(--blue)",friction:"var(--danger)",neutral:"var(--soft)"};
+  const demoColors={young:"var(--accent)",middle:"var(--warning)",senior:"var(--violet)"};
+  const score=Math.min(100,Math.max(0,Number(result.buzz_score)||50));
+  const scoreColor=score>=75?"var(--success)":score>=50?"var(--warning)":"var(--danger)";
+  const tagClass=score>=70?"good":score>=45?"warn":"bad";
+  const exportTxt="=== CommentIQ 分析レポート ===\nバズスコア: "+score+"/100\n"+(result.buzz_summary||"")+"\n\n--- 視聴動機 ---\n"+(result.audience_analysis?.psychological_motives||"")+"\n\n--- 企画案 ---\n"+(result.ideas||[]).map((id,i)=>(i+1)+". "+id.title+"\n   "+id.angle).join("\n");
+
+  // Render helpers
+  const evBlock=(arr,label)=>'<div class="ev-label">'+label+'</div>'+(Array.isArray(arr)?arr:arr?[arr]:[]).map(ev=>'<div class="quote-box">'+esc(ev)+'</div>').join('');
+  const retTypeColor=t=>t==="drop"?"var(--danger)":t==="skip"?"var(--warning)":"var(--text-sub)";
+  const retLabel=t=>t==="drop"?"離脱ポイント":t==="skip"?"スキップ":"長すぎ";
+
+  $("resultsContainer").innerHTML=
+    // Export
+    '<div class="export-bar"><button class="btn-export" onclick="exportReport(decodeURIComponent(\''+encodeURIComponent(exportTxt)+'\'),this)">📋 '+r.exportBtn+'</button></div>'+
+
+    // Scorecard
+    '<div class="scorecard">'+scoreRing(score,scoreColor)+
+      '<div class="scorecard-info">'+
+        '<h3>'+esc(result.buzz_summary||"")+'</h3>'+
+        '<p style="color:var(--text-sub);font-size:12px">'+comments.length.toLocaleString()+' '+r.fetched+' &nbsp;·&nbsp; '+(result.ideas||[]).length+' '+r.strategies+'</p>'+
+        '<div class="score-tags">'+(result.buzz_tags||[]).map(tag=>'<span class="score-tag '+tagClass+'">'+esc(tag)+'</span>').join("")+'</div>'+
+      '</div>'+
+    '</div>'+
+
+    // Word cloud
+    '<div class="panel"><div class="panel-title"><h3>'+r.wordsTitle+'</h3></div>'+wordCloud(result.word_cloud||[])+'</div>'+
+
+    // Metrics row
+    '<div class="metric-grid">'+
+      '<div class="metric"><strong class="m-hl">'+comments.length.toLocaleString()+'</strong><span>'+r.fetched+'</span></div>'+
+      '<div class="metric"><strong>'+(result.ideas||[]).length+'</strong><span>'+r.strategies+'</span></div>'+
+      '<div class="metric" style="grid-column:span 2"><span style="font-size:12px;color:var(--text-sub);font-weight:700;margin-bottom:8px;display:block">'+r.sentiment+'</span>'+barChart(result.audience_analysis?.sentiment_distribution||{},sentColors)+'</div>'+
+    '</div>'+
+
+    // Viewer segments
+    '<div class="panel">'+
+      '<div class="panel-title"><h3>👥 視聴者セグメント分析</h3></div>'+
+      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px">'+
+        (result.viewer_segments||[]).map(seg=>{
+          const pct=Number(seg.size_pct)||0;
+          return '<div class="card" style="border-color:rgba(255,68,0,.2)">'+
+            '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">'+
+              '<span style="font-size:14px;font-weight:800;color:var(--text)">'+esc(seg.segment)+'</span>'+
+              '<span style="font-size:13px;font-weight:800;color:var(--accent)">'+pct+'%</span>'+
+            '</div>'+
+            '<div style="height:4px;background:rgba(255,255,255,.06);border-radius:2px;margin-bottom:10px;overflow:hidden"><div style="width:'+pct+'%;height:100%;background:var(--ag);border-radius:2px"></div></div>'+
+            '<div class="card-text" style="margin-bottom:8px">'+esc(seg.motive)+'</div>'+
+            evBlock(seg.evidence,"代表コメント")+
+          '</div>';
+        }).join("")+
+      '</div>'+
+    '</div>'+
+
+    // Motives + demo / Content gaps
+    '<div class="grid-2">'+
+      '<div class="panel">'+
+        '<div class="panel-title"><h3>'+r.motives+'</h3></div>'+
+        '<div class="card-text">'+esc(result.audience_analysis?.psychological_motives||"")+'</div>'+
+        '<h4 style="margin:20px 0 8px;font-size:13px;color:var(--text-sub)">'+r.demo+'</h4>'+
+        barChart(result.audience_analysis?.demographic_distribution||{},demoColors)+
+        '<h4 style="margin:22px 0 10px;font-size:14px;font-weight:800;color:var(--blue)">📭 コンテンツギャップ（視聴者が求めているのに扱っていない話題）</h4>'+
+        '<div class="card-list">'+
+          (result.content_gaps||[]).map(g=>
+            '<div class="card">'+
+              '<div style="font-size:14px;font-weight:700;color:var(--blue);margin-bottom:5px">'+esc(g.gap)+'</div>'+
+              '<div class="card-text" style="margin-bottom:8px">需要: '+esc(g.demand)+'</div>'+
+              evBlock(g.evidence,"視聴者コメント")+
+            '</div>'
+          ).join("")+
+        '</div>'+
+      '</div>'+
+
+      '<div class="panel">'+
+        '<div class="panel-title"><h3>⚡ 視聴者の不満・ツッコミ</h3></div>'+
+        '<div class="card-list">'+
+          (result.gaps||[]).map(g=>
+            '<div class="card">'+
+              '<b style="color:var(--text);font-size:14px;display:block;margin-bottom:8px">'+esc(g.issue)+'</b>'+
+              evBlock(g.evidence,r.gapEv)+
+            '</div>'
+          ).join("")+
+        '</div>'+
+        '<h4 style="margin:22px 0 10px;font-size:14px;font-weight:800;color:var(--warning)">⏱️ 尺・テンポの問題（離脱シグナル）</h4>'+
+        '<div class="card-list">'+
+          (result.retention_signals||[]).map(s=>
+            '<div class="card" style="border-color:rgba(245,158,11,.2)">'+
+              '<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">'+
+                '<span style="font-size:11px;font-weight:800;padding:2px 8px;border-radius:20px;background:rgba(245,158,11,.12);color:'+retTypeColor(s.type)+';border:1px solid '+retTypeColor(s.type)+'">'+retLabel(s.type)+'</span>'+
+              '</div>'+
+              '<div class="card-text" style="margin-bottom:6px">'+esc(s.signal)+'</div>'+
+              evBlock(s.evidence,"コメント")+
+            '</div>'
+          ).join("")+
+        '</div>'+
+      '</div>'+
+    '</div>'+
+
+    // Ideas - full width
+    '<div class="panel">'+
+      '<div class="panel-title"><h3>🔥 コメントから生まれた新企画案（6本）</h3><span style="font-size:11px;color:var(--text-sub)">この動画の続編ではなく、コメントが示す視聴者ニーズから発想した新テーマ</span></div>'+
+      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px">'+
+        (result.ideas||[]).map((id,i)=>{
+          const evArr=Array.isArray(id.evidence)?id.evidence:id.evidence?[id.evidence]:[];
+          const planTxt=id.title+'\n\n企画の狙い: '+id.angle+(id.hook?'\nフック: '+id.hook:'');
+          return '<div class="card">'+
+            '<div class="card-row">'+
+              '<span class="card-title">'+(i+1)+'. '+esc(id.title)+'</span>'+
+              '<span class="idea-score'+(Number(id.score)>=85?' high':'')+'">'+Number(id.score||0)+'pts</span>'+
+            '</div>'+
+            '<div class="card-text" style="margin-bottom:8px">'+esc(id.angle)+'</div>'+
+            (id.hook?'<div style="padding:7px 12px;background:rgba(255,140,0,.08);border-radius:6px;font-size:12px;color:var(--accent2);margin-bottom:8px">🎣 '+esc(id.hook)+'</div>':'')+
+            '<button class="copy-title-btn" onclick="navigator.clipboard.writeText(decodeURIComponent(\''+encodeURIComponent(planTxt)+'\')).then(()=>{this.textContent=\'✓ コピー済み\';setTimeout(()=>this.textContent=\'📋 企画案をコピー\',2000)})">📋 '+r.copyIdea+'</button>'+
+            evBlock(evArr,r.ideaEv)+
+          '</div>';
+        }).join("")+
+      '</div>'+
+    '</div>';
+}
+
+/* ===== KEYWORD ANALYSIS ===== */
+async function analyzeKeyword(keyword,keys){
+  if(!keyword) throw new Error("キーワードを入力してください。");
+  setStatus("YouTube検索中... 🔍");
+  const searchRes=await fetch("https://www.googleapis.com/youtube/v3/search?key="+keys.yt+"&q="+encodeURIComponent(keyword)+"&type=video&part=snippet&maxResults=30&order=relevance");
+  const searchData=await searchRes.json();
+  if(!searchData.items?.length) throw new Error("動画が見つかりませんでした。");
+  const videoIds=searchData.items.map(i=>i.id.videoId).join(',');
+  const channelIds=[...new Set(searchData.items.map(i=>i.snippet.channelId))].join(',');
+  setStatus("再生数/登録者数を計算中... 📊");
+  const [vidRes,chRes]=await Promise.all([
+    fetch("https://www.googleapis.com/youtube/v3/videos?key="+keys.yt+"&id="+videoIds+"&part=statistics"),
+    fetch("https://www.googleapis.com/youtube/v3/channels?key="+keys.yt+"&id="+channelIds+"&part=statistics")
+  ]);
+  const vidData=await vidRes.json(), chData=await chRes.json();
+  const chMap={};
+  chData.items.forEach(c=>chMap[c.id]=parseInt(c.statistics.subscriberCount)||1);
+  const analyzed=vidData.items.map(v=>{
+    const s=searchData.items.find(i=>i.id.videoId===v.id).snippet;
+    const views=parseInt(v.statistics.viewCount)||0, subs=chMap[s.channelId]||1;
+    return{title:s.title,channel:s.channelTitle,views,subs,ratio:views/subs,thumb:s.thumbnails.medium.url};
+  }).sort((a,b)=>b.ratio-a.ratio);
+  setStatus("AIが市場を分析中... 🤖");
+  const schema='{"buzz_score":68,"market_trend":"Deep insight","word_cloud":["kw1","kw2","kw3","kw4","kw5","kw6","kw7","kw8"],"metrics":{"saturation":40,"opportunity":85},"blue_oceans":[{"title":"Blue Ocean title","reason":"Why demand exists"}],"red_oceans":["Saturated topic"]}';
+  const dataText=analyzed.map(v=>"Title:"+v.title+"|Views:"+v.views+"|Subs:"+v.subs+"|Ratio:"+v.ratio.toFixed(1)).join("\n");
+  const result=await groqAI("Analyze this keyword market data:\nKeyword: "+keyword+"\n\n"+dataText,schema,keys.llm);
+  const r=tl().res;
+  const score=Math.min(100,Math.max(0,Number(result.buzz_score)||50));
+  const scoreColor=score>=75?"var(--success)":score>=50?"var(--warning)":"var(--danger)";
+  const metricsColor={saturation:"var(--danger)",opportunity:"var(--success)"};
+  $("resultsContainer").innerHTML=
+    '<div class="scorecard">'+scoreRing(score,scoreColor)+'<div class="scorecard-info"><h3>'+esc((result.market_trend||"").slice(0,80))+'</h3><p style="color:var(--text-sub);font-size:12px">'+analyzed.length+' '+r.analyzed+' &nbsp;·&nbsp; '+(analyzed[0]?.ratio.toFixed(1)||"-")+'x '+r.maxRatio+'</p></div></div>'+
+    '<div class="panel"><div class="panel-title"><h3>'+r.wordsTitle+'</h3></div>'+wordCloud(result.word_cloud||[])+'</div>'+
+    '<div class="metric-grid">'+
+      '<div class="metric"><strong class="m-hl">'+(analyzed[0]?.ratio.toFixed(1)||"-")+'x</strong><span>'+r.maxRatio+'</span></div>'+
+      '<div class="metric"><strong>'+analyzed.length+'</strong><span>'+r.analyzed+'</span></div>'+
+      '<div class="metric" style="grid-column:span 2"><span style="font-size:12px;font-weight:700;color:var(--text-sub);margin-bottom:8px;display:block">'+r.market+'</span>'+barChart(result.metrics||{},metricsColor)+'</div>'+
+    '</div>'+
+    '<div class="grid-2">'+
+      '<div class="panel">'+
+        '<div class="panel-title"><h3>'+r.market+'</h3></div>'+
+        '<div class="card-text" style="margin-bottom:20px">'+esc(result.market_trend||"")+'</div>'+
+        '<h4 style="margin-bottom:10px;color:var(--text)">'+r.blue+'</h4>'+
+        '<div class="card-list" style="margin-bottom:20px">'+(result.blue_oceans||[]).map((b,i)=>'<div class="card"><div class="card-row"><span class="card-title">'+(i+1)+'. '+esc(b.title)+'</span></div><div class="card-text">'+esc(b.reason)+'</div><button class="copy-title-btn" onclick="copyText(\''+esc(b.title.replace(/'/g,"\\'"))+'\',this)">&#x1F4CB; '+r.copyTitle+'</button></div>').join("")+'</div>'+
+        '<h4 style="margin-bottom:8px;color:var(--warning)">'+r.red+'</h4>'+
+        '<div>'+(result.red_oceans||[]).map(x=>'<span class="chip">'+esc(x)+'</span>').join("")+'</div>'+
+      '</div>'+
+      '<div class="panel">'+
+        '<div class="panel-title"><h3>'+r.anomaly+'</h3></div>'+
+        '<div class="card-list">'+analyzed.slice(0,6).map(v=>'<div class="video-item"><div class="v-thumb" style="background-image:url(\''+v.thumb+'\')"></div><div class="v-info"><h4>'+esc(v.title)+'</h4><p>'+esc(v.channel)+'</p><p style="color:var(--accent);font-weight:700">'+r.ratio+': '+v.ratio.toFixed(1)+'x &nbsp; '+v.views.toLocaleString()+' '+r.views+'</p></div></div>').join("")+'</div>'+
+      '</div>'+
+    '</div>';
+}
+
+/* ===== CHANNEL ANALYSIS ===== */
+async function analyzeChannel(input,keys){
+  if(!input) throw new Error("チャンネルURLまたはハンドル名を入力してください。");
+  setStatus("チャンネルを特定中... 🔍");
+  const handle=(input.match(/@([a-zA-Z0-9_-]+)/)||[])[1]||input.replace("@","");
+  const chSearchRes=await fetch("https://www.googleapis.com/youtube/v3/search?key="+keys.yt+"&q="+encodeURIComponent(handle)+"&type=channel&part=snippet&maxResults=1");
+  const chSearchData=await chSearchRes.json();
+  if(!chSearchData.items?.length) throw new Error("チャンネルが見つかりませんでした。");
+  const channelId=chSearchData.items[0].id.channelId, chName=chSearchData.items[0].snippet.title;
+  setStatus("動画データを取得中... 📺");
+  const chRes=await fetch("https://www.googleapis.com/youtube/v3/channels?key="+keys.yt+"&id="+channelId+"&part=contentDetails,statistics");
+  const chData=await chRes.json();
+  const uploadsId=chData.items[0].contentDetails.relatedPlaylists.uploads;
+  const subs=chData.items[0].statistics.subscriberCount;
+  const plRes=await fetch("https://www.googleapis.com/youtube/v3/playlistItems?key="+keys.yt+"&playlistId="+uploadsId+"&part=snippet&maxResults=30");
+  const plData=await plRes.json();
+  const videoIds=plData.items.map(i=>i.snippet.resourceId.videoId).join(',');
+  const vidRes=await fetch("https://www.googleapis.com/youtube/v3/videos?key="+keys.yt+"&id="+videoIds+"&part=statistics");
+  const vidData=await vidRes.json();
+  const videos=vidData.items.map(v=>{
+    const s=plData.items.find(i=>i.snippet.resourceId.videoId===v.id).snippet;
+    return{title:s.title,views:parseInt(v.statistics.viewCount)||0};
+  });
+  const avgViews=Math.round(videos.reduce((sum,v)=>sum+v.views,0)/videos.length);
+  setStatus("AIがチャンネル戦略を分析中... 🤖");
+
+  // Compute data patterns before AI call
+  const sortedByViews = [...videos].sort((a,b)=>b.views-a.views);
+  const top5 = sortedByViews.slice(0,5);
+  const bottom5 = sortedByViews.slice(-5);
+  const buzzThreshold = avgViews * 2;
+  const buzzVideos = videos.filter(v=>v.views>=buzzThreshold);
+  const topViewRatio = top5[0] ? Math.round(top5[0].views/avgViews*10)/10 : 1;
+
+  const schema=`{
+    "channel_score": 55,
+    "channel_health_summary": "2-3 sentence honest diagnosis of channel momentum and trajectory",
+    "creator_blind_spots": [
+      {"blind_spot": "A pattern the creator is probably unaware of (e.g. their best content avoids their usual style)", "evidence": "Which titles/data support this", "action": "Concrete first step to exploit this"}
+    ],
+    "content_pillars": [
+      {"pillar": "Core content theme/format name", "performance": "high/medium/low", "why": "Why viewers respond this way", "double_down": "Specific angle to push harder on"}
+    ],
+    "viral_dna": {
+      "what_actually_works": "The real pattern behind top-performing videos (not obvious, be specific)",
+      "emotional_triggers": ["trigger1","trigger2","trigger3"],
+      "thumbnail_pattern": "What the best-performing titles have in common structurally"
+    },
+    "untapped_opportunities": [
+      {"opportunity": "Gap this channel is not exploiting", "reason": "Why this would work for their audience", "first_video_title": "Exact clickable title to test this"}
+    ],
+    "format_experiments": [
+      {"format": "New video format name", "concept": "What it would look like", "why_it_fits": "Why this channel's audience would respond", "title_example": "Exact clickable example title"}
+    ],
+    "warning_signals": [
+      {"signal": "A risk or decay pattern in the data", "urgency": "high/medium/low", "fix": "Concrete fix"}
+    ],
+    "word_cloud": ["kw1","kw2","kw3","kw4","kw5","kw6","kw7","kw8","kw9","kw10"]
+  }`;
+
+  const dataText = videos.map(v=>"Title: "+v.title+" | Views: "+v.views+" | vs_avg: "+(v.views>=avgViews?"+"+(Math.round(v.views/avgViews*10)/10)+"x":"-"+(Math.round(avgViews/Math.max(v.views,1)*10)/10)+"x")).join("\n");
+  const prompt = `Analyze this YouTube channel deeply. Go beyond the obvious. Find blind spots, hidden patterns, and non-intuitive opportunities the creator probably hasn't noticed.
+
+Channel: ${chName}
+Subscribers: ${Number(subs).toLocaleString()}
+Videos analyzed: ${videos.length}
+Average views: ${avgViews.toLocaleString()}
+Top video: ${top5[0]?.title} (${top5[0]?.views.toLocaleString()} views = ${topViewRatio}x avg)
+Buzz videos (2x+ avg): ${buzzVideos.length} out of ${videos.length}
+
+[VIDEO PERFORMANCE DATA]
+${dataText}
+
+Focus on:
+1. What's the REAL reason their best videos work? (not just "good topic")
+2. What format/angle are they ignoring that their audience clearly wants?
+3. What decay patterns or risks exist?
+4. What would SURPRISE them about their own data?`;
+
+  const result=await groqAI(prompt, schema, keys.llm);
+  const r=tl().res;
+  const score=Math.min(100,Math.max(0,Number(result.channel_score)||50));
+  const scoreColor=score>=75?"var(--success)":score>=50?"var(--warning)":"var(--danger)";
+
+  // Build performance table
+  const maxV = sortedByViews[0]?.views||1;
+  const perfTable = videos.map(v=>{
+    const ratio = v.views/avgViews;
+    const bar = Math.round(v.views/maxV*100);
+    const color = ratio>=2?"var(--accent)":ratio>=1?"var(--success)":"var(--text-sub)";
+    const badge = ratio>=2?'<span style="font-size:10px;background:rgba(255,68,0,.2);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:6px;font-weight:800">🔥 バズ</span>':ratio>=1?'<span style="font-size:10px;background:rgba(16,185,129,.1);color:var(--success);padding:1px 6px;border-radius:4px;margin-left:6px">↑ 好調</span>':'';
+    return '<div style="padding:10px 0;border-bottom:1px solid var(--panel-border)">'+
+      '<div style="font-size:13px;color:var(--text);margin-bottom:5px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden">'+esc(v.title)+badge+'</div>'+
+      '<div style="display:grid;grid-template-columns:1fr 80px;gap:8px;align-items:center">'+
+        '<div style="height:5px;background:rgba(255,255,255,.05);border-radius:3px;overflow:hidden"><div style="width:'+bar+'%;height:100%;background:'+color+';border-radius:3px"></div></div>'+
+        '<span style="font-size:11px;font-weight:700;color:'+color+';text-align:right">'+v.views.toLocaleString()+'</span>'+
+      '</div>'+
+    '</div>';
+  }).join("");
+
+  $("resultsContainer").innerHTML=
+    '<div class="scorecard">'+scoreRing(score,scoreColor)+
+      '<div class="scorecard-info">'+
+        '<h3>'+esc(chName)+'</h3>'+
+        '<p style="color:var(--text-sub);font-size:12px">'+Number(subs).toLocaleString()+' '+r.subs+' &nbsp;·&nbsp; '+avgViews.toLocaleString()+' '+r.avgViews+' &nbsp;·&nbsp; 🔥 バズ動画 '+buzzVideos.length+'/'+videos.length+'本</p>'+
+        '<div class="score-tags"><span class="score-tag '+(score>=70?'good':'warn')+'">チャンネルスコア '+score+'/100</span></div>'+
+      '</div>'+
+    '</div>'+
+
+    '<div class="panel"><div class="panel-title"><h3>'+r.wordsTitle+'</h3></div>'+wordCloud(result.word_cloud||[])+'</div>'+
+
+    // Channel health + blind spots
+    '<div class="panel">'+
+      '<div class="panel-title"><h3>🩺 AIチャンネル診断</h3></div>'+
+      '<div class="card-text" style="margin-bottom:20px;font-size:14px;line-height:1.7">'+esc(result.channel_health_summary||"")+'</div>'+
+      '<h4 style="color:var(--accent);margin-bottom:12px;font-size:14px;font-weight:800">🔦 クリエイターが気づいていない盲点</h4>'+
+      '<div class="card-list">'+
+        (result.creator_blind_spots||[]).map(b=>
+          '<div class="card" style="border-color:rgba(255,68,0,.2);background:rgba(255,68,0,.04)">'+
+            '<div style="font-size:14px;font-weight:800;color:var(--text);margin-bottom:6px">'+esc(b.blind_spot)+'</div>'+
+            '<div style="font-size:12px;color:var(--text-sub);margin-bottom:10px">根拠: '+esc(b.evidence)+'</div>'+
+            '<div style="padding:8px 12px;background:rgba(16,185,129,.08);border-radius:6px;font-size:12px;color:var(--success);font-weight:600">▶ 次の一手: '+esc(b.action)+'</div>'+
+          '</div>'
+        ).join("")+
+      '</div>'+
+    '</div>'+
+
+    // Viral DNA + content pillars side by side
+    '<div class="grid-2">'+
+      '<div class="panel">'+
+        '<div class="panel-title"><h3>🧬 バズのDNA（なぜ伸びるのか）</h3></div>'+
+        '<div style="padding:14px;background:rgba(255,68,0,.06);border:1px solid rgba(255,68,0,.2);border-radius:10px;margin-bottom:16px">'+
+          '<div style="font-size:13px;color:var(--soft);line-height:1.65">'+esc((result.viral_dna||{}).what_actually_works||"")+'</div>'+
+        '</div>'+
+        '<div style="margin-bottom:12px">'+
+          '<div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-sub);margin-bottom:8px">感情トリガー</div>'+
+          '<div>'+(((result.viral_dna||{}).emotional_triggers)||[]).map(t=>'<span class="chip">'+esc(t)+'</span>').join("")+'</div>'+
+        '</div>'+
+        '<div style="margin-top:14px;padding:10px 14px;background:rgba(139,92,246,.08);border-left:3px solid var(--violet);border-radius:0 6px 6px 0">'+
+          '<div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--violet);margin-bottom:4px">タイトル構造のパターン</div>'+
+          '<div style="font-size:13px;color:var(--soft)">'+esc((result.viral_dna||{}).thumbnail_pattern||"")+'</div>'+
+        '</div>'+
+      '</div>'+
+      '<div class="panel">'+
+        '<div class="panel-title"><h3>📦 コンテンツの柱</h3></div>'+
+        '<div class="card-list">'+
+          (result.content_pillars||[]).map(p=>{
+            const perfColor=p.performance==="high"?"var(--success)":p.performance==="medium"?"var(--warning)":"var(--text-sub)";
+            const perfLabel=p.performance==="high"?"好調":"medium"===p.performance?"普通":"低調";
+            return '<div class="card">'+
+              '<div class="card-row">'+
+                '<span style="font-size:14px;font-weight:800;color:var(--text)">'+esc(p.pillar)+'</span>'+
+                '<span style="font-size:11px;font-weight:800;color:'+perfColor+';background:rgba(0,0,0,.3);padding:2px 8px;border-radius:20px;border:1px solid '+perfColor+'">'+perfLabel+'</span>'+
+              '</div>'+
+              '<div class="card-text" style="margin-bottom:8px">'+esc(p.why)+'</div>'+
+              '<div style="font-size:12px;padding:7px 10px;background:rgba(16,185,129,.08);border-radius:6px;color:var(--success)">💡 '+esc(p.double_down)+'</div>'+
+            '</div>';
+          }).join("")+
+        '</div>'+
+      '</div>'+
+    '</div>'+
+
+    // Untapped opportunities + format experiments
+    '<div class="grid-2">'+
+      '<div class="panel">'+
+        '<div class="panel-title"><h3>🚀 まだ掘り起こせていない機会</h3></div>'+
+        '<div class="card-list">'+
+          (result.untapped_opportunities||[]).map((o,i)=>
+            '<div class="card">'+
+              '<div class="card-title">'+esc(o.opportunity)+'</div>'+
+              '<div class="card-text" style="margin-bottom:10px">'+esc(o.reason)+'</div>'+
+              '<div style="padding:9px 12px;background:rgba(255,68,0,.07);border-radius:8px;font-size:13px;font-weight:700;color:var(--accent2)">'+esc(o.first_video_title)+'</div>'+
+              '<button class="copy-title-btn" onclick="copyText(decodeURIComponent(\''+encodeURIComponent(o.first_video_title||"")+'\'),this)">📋 タイトルをコピー</button>'+
+            '</div>'
+          ).join("")+
+        '</div>'+
+      '</div>'+
+      '<div class="panel">'+
+        '<div class="panel-title"><h3>🧪 試すべき新フォーマット</h3></div>'+
+        '<div class="card-list">'+
+          (result.format_experiments||[]).map(f=>
+            '<div class="card">'+
+              '<div class="card-row"><span class="card-title">'+esc(f.format)+'</span></div>'+
+              '<div class="card-text" style="margin-bottom:6px">'+esc(f.concept)+'</div>'+
+              '<div style="font-size:12px;color:var(--text-sub);margin-bottom:10px">なぜ合うか: '+esc(f.why_it_fits)+'</div>'+
+              '<div style="padding:9px 12px;background:rgba(255,68,0,.07);border-radius:8px;font-size:13px;font-weight:700;color:var(--accent2)">'+esc(f.title_example)+'</div>'+
+              '<button class="copy-title-btn" onclick="copyText(decodeURIComponent(\''+encodeURIComponent(f.title_example||"")+'\'),this)">📋 タイトルをコピー</button>'+
+            '</div>'
+          ).join("")+
+        '</div>'+
+      '</div>'+
+    '</div>'+
+
+    // Warning signals + performance table
+    '<div class="grid-2">'+
+      '<div class="panel">'+
+        '<div class="panel-title"><h3>⚠️ 警戒シグナル</h3></div>'+
+        '<div class="card-list">'+
+          (result.warning_signals||[]).map(w=>{
+            const urg=w.urgency==="high"?"var(--danger)":w.urgency==="medium"?"var(--warning)":"var(--text-sub)";
+            const urgLabel=w.urgency==="high"?"🔴 緊急":"medium"===w.urgency?"🟡 注意":"🟢 低";
+            return '<div class="card" style="border-color:rgba(239,68,68,.2)">'+
+              '<div class="card-row"><span style="font-size:14px;font-weight:700;color:var(--text)">'+esc(w.signal)+'</span><span style="font-size:11px;color:'+urg+';white-space:nowrap">'+urgLabel+'</span></div>'+
+              '<div style="margin-top:8px;padding:8px 12px;background:rgba(239,68,68,.06);border-radius:6px;font-size:12px;color:#fca5a5">対策: '+esc(w.fix)+'</div>'+
+            '</div>';
+          }).join("")+
+        '</div>'+
+      '</div>'+
+      '<div class="panel">'+
+        '<div class="panel-title"><h3>'+r.recentPerf+'</h3></div>'+
+        '<div style="max-height:520px;overflow-y:auto;padding-right:4px">'+perfTable+'</div>'+
+      '</div>'+
+    '</div>';
+}
+
+/* ===== RUN ===== */
+async function runAnalysis(){
+  const keys=getKeys(), input=$("urlInput").value.trim();
+  $("errBanner").classList.remove("on");
+  if(!keys.yt||!keys.llm){ showError(tl().ui.apiMissing); $("apiPanel").classList.add("open"); return; }
+  if(!input){ setStatus(tl().ui.init,true); return; }
+  setLoading(true);
+  $("resultsContainer").innerHTML="";
+  try{
+    if(mode==="comment") await analyzeComment(input,keys);
+    else if(mode==="keyword") await analyzeKeyword(input,keys);
+    else await analyzeChannel(input,keys);
+    setStatus("✨ 分析完了！");
+  }catch(e){ showError(e.message); setStatus("エラーが発生しました。",true); }
+  finally{ setLoading(false); }
+}
+
+/* ===== LOCALE / STATE ===== */
+function updateApiState(){
+  const k=getKeys(), has=Boolean(k.yt&&k.llm), ui=tl().ui;
+  $("apiDot").classList.toggle("ready",has);
+  $("apiLabel").textContent=has?ui.apiReady:ui.apiMissing;
+  $("ytApiInput").value="";
+  $("llmApiInput").value="";
+  $("ytApiInput").placeholder=k.yt?"YouTube API Key ●●●●●●●●":"YouTube Data API Key (AIza...)";
+  $("llmApiInput").placeholder=k.llm?"Groq API Key ●●●●●●●●":"Groq API Key (gsk_...)";
+}
+function applyLocale(){
+  const ui=tl().ui;
+  $("uiLangSelect").value=lang;
+  $("tabComment").innerHTML=ui.tab[0];
+  $("tabKeyword").innerHTML=ui.tab[1];
+  $("tabChannel").innerHTML=ui.tab[2];
+  $("analyzeBtnTxt").innerHTML=ui.btn;
+  $("apiPanelTitle").textContent=ui.apiTitle;
+  $("apiHelpTxt").textContent=ui.apiHelp;
+  $("saveTxt").innerHTML=ui.save;
+  $("clearTxt").innerHTML=ui.clear;
+  $("apiToggleTxt").textContent=ui.apiToggle;
+  $("urlInput").placeholder=ui.ph[mode];
+  if(!$("resultsContainer").innerHTML.trim()) setStatus(ui.init);
+  updateApiState();
+}
+
+/* ===== EVENT LISTENERS ===== */
+$("uiLangSelect").addEventListener("change",e=>{ lang=e.target.value; localStorage.setItem("ciq_lang",lang); applyLocale(); });
+$("modeTabs").addEventListener("click",e=>{
+  const tab=e.target.closest(".tab"); if(!tab) return;
+  document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active")); tab.classList.add("active");
+  mode=tab.dataset.mode; $("urlInput").value=""; $("resultsContainer").innerHTML=""; applyLocale();
+});
+$("apiToggleBtn").addEventListener("click",()=>$("apiPanel").classList.toggle("open"));
+$("saveApiBtn").addEventListener("click",()=>{
+  const yt=$("ytApiInput").value.trim(), llm=$("llmApiInput").value.trim();
+  if(yt) localStorage.setItem("ciq_yt",yt);
+  if(llm) localStorage.setItem("ciq_llm",llm);
+  updateApiState(); $("apiPanel").classList.remove("open"); setStatus("✅ APIキーを保存しました");
+});
+$("clearApiBtn").addEventListener("click",()=>{
+  localStorage.removeItem("ciq_yt"); localStorage.removeItem("ciq_llm");
+  updateApiState(); setStatus("🗑 APIキーを削除しました");
+});
+$("analyzeBtn").addEventListener("click",runAnalysis);
+$("urlInput").addEventListener("keydown",e=>{ if(e.key==="Enter") runAnalysis(); });
+$("errClose").addEventListener("click",()=>$("errBanner").classList.remove("on"));
+
+applyLocale();
+</script>
+</body>
+</html>

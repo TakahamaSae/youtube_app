@@ -268,6 +268,14 @@ const L = {
       save:"&#x1F4BE; 保存", clear:"&#x1F5D1; 削除",
       apiReady:"API接続OK", apiMissing:"API未設定", apiToggle:"API設定",
       init:"URLを入力して分析を開始してください。",
+      done:"✨ 分析完了！", errOccurred:"エラーが発生しました。",
+      apiSaved:"✅ APIキーを保存しました", apiCleared:"🗑 APIキーを削除しました",
+      stFetchComments:"コメントを取得中... 🔍", stAnalyzing:"件のコメントをAIが深層分析中... 🤖",
+      stSearch:"YouTube検索中... 🔍", stCalc:"再生数/登録者数を計算中... 📊", stAiMarket:"AIが市場を分析中... 🤖",
+      stFindCh:"チャンネルを特定中... 🔍", stFetchVids:"動画データを取得中... 📺", stAiChannel:"AIがチャンネル戦略を分析中... 🤖",
+      errInvalidUrl:"無効なYouTube URLです。", errNoComments:"コメントが見つかりませんでした。",
+      errNoVideos:"動画が見つかりませんでした。", errNoChannel:"チャンネルが見つかりませんでした。",
+      errNoKeyword:"キーワードを入力してください。", errNoChannelInput:"チャンネルURLまたはハンドル名を入力してください。",
       ph:{comment:"分析したい動画のYouTube URL",keyword:"検索キーワード (例: ルーティン Vlog)",channel:"チャンネルURL または @ハンドル名"}
     },
     res:{
@@ -282,7 +290,21 @@ const L = {
       chStatus:"&#x1F4CA; 現状分析", stagnation:"&#x267B;&#xFE0F; マンネリ化の兆候", newFormat:"&#x1F4A1; 新フォーマット案",
       recentPerf:"&#x1F4CB; 直近の動画パフォーマンス", buzzScore:"バズスコア",
       wordsTitle:"&#x1F3F7;&#xFE0F; コメント頻出ワード",
-      copyTitle:"タイトルをコピー", copyIdea:"企画案をコピー", copied:"コピー済み ✓", exportBtn:"&#x1F4CB; レポートをコピー"
+      copyTitle:"タイトルをコピー", copyIdea:"企画案をコピー", copied:"コピー済み ✓", exportBtn:"&#x1F4CB; レポートをコピー",
+      segmentTitle:"👥 視聴者セグメント分析", segmentEv:"代表コメント",
+      contentGapTitle:"📭 コンテンツギャップ（視聴者が求めているのに扱っていない話題）",
+      contentGapDemand:"需要", retentionTitle:"⏱️ 尺・テンポの問題（離脱シグナル）",
+      retComment:"コメント", gapPanel:"⚡ 視聴者の不満・ツッコミ",
+      ideasTitle:"🔥 コメントから生まれた新企画案（6本）", ideasSubtitle:"この動画の続編ではなく、コメントが示す視聴者ニーズから発想した新テーマ",
+      ideaHook:"フック", ideaCopyBtn:"企画案をコピー", ideaCopied:"コピー済み",
+      channelHealth:"🩺 AIチャンネル診断", blindSpots:"🔦 クリエイターが気づいていない盲点",
+      blindEvidence:"根拠", blindAction:"次の一手",
+      viralDNA:"🧬 バズのDNA（なぜ伸びるのか）", emotionalTriggers:"感情トリガー", titlePattern:"タイトル構造のパターン",
+      contentPillars:"📦 コンテンツの柱", perfHigh:"好調", perfMid:"普通", perfLow:"低調",
+      untapped:"🚀 まだ掘り起こせていない機会", copyTitleBtn:"📋 タイトルをコピー",
+      formatExp:"🧪 試すべき新フォーマット", whyFit:"なぜ合うか",
+      warningSignals:"⚠️ 警戒シグナル", urgHigh:"🔴 緊急", urgMid:"🟡 注意", urgLow:"🟢 低", urgFix:"対策",
+      buzzVideos:"バズ動画", channelScore:"チャンネルスコア"
     },
     chart:{
       positive:"好意・共感", request:"要望・質問", friction:"不満・批判", neutral:"中立・その他",
@@ -299,6 +321,14 @@ const L = {
       save:"&#x1F4BE; Save", clear:"&#x1F5D1; Clear",
       apiReady:"API Ready", apiMissing:"API Not Set", apiToggle:"API Setup",
       init:"Enter a URL or keyword to start.",
+      done:"✨ Analysis complete!", errOccurred:"An error occurred.",
+      apiSaved:"✅ API keys saved", apiCleared:"🗑 API keys cleared",
+      stFetchComments:"Fetching comments... 🔍", stAnalyzing:" comments being analyzed by AI... 🤖",
+      stSearch:"Searching YouTube... 🔍", stCalc:"Calculating views/subscribers... 📊", stAiMarket:"AI analyzing market... 🤖",
+      stFindCh:"Identifying channel... 🔍", stFetchVids:"Fetching video data... 📺", stAiChannel:"AI analyzing channel strategy... 🤖",
+      errInvalidUrl:"Invalid YouTube URL.", errNoComments:"No comments found.",
+      errNoVideos:"No videos found.", errNoChannel:"Channel not found.",
+      errNoKeyword:"Please enter a keyword.", errNoChannelInput:"Please enter a channel URL or handle.",
       ph:{comment:"YouTube video URL to analyze",keyword:"Search keyword (e.g. Routine Vlog)",channel:"Channel URL or handle (e.g. @youtube)"}
     },
     res:{
@@ -313,7 +343,21 @@ const L = {
       chStatus:"&#x1F4CA; Current Status", stagnation:"&#x267B;&#xFE0F; Stagnation Signs", newFormat:"&#x1F4A1; New Format Ideas",
       recentPerf:"&#x1F4CB; Recent Performance", buzzScore:"Buzz Score",
       wordsTitle:"&#x1F3F7;&#xFE0F; Comment Keywords",
-      copyTitle:"Copy Title", copyIdea:"Copy Plan", copied:"Copied ✓", exportBtn:"&#x1F4CB; Copy Report"
+      copyTitle:"Copy Title", copyIdea:"Copy Plan", copied:"Copied ✓", exportBtn:"&#x1F4CB; Copy Report",
+      segmentTitle:"👥 Viewer Segment Analysis", segmentEv:"Representative Comment",
+      contentGapTitle:"📭 Content Gaps (Topics viewers want that the video didn't cover)",
+      contentGapDemand:"Demand", retentionTitle:"⏱️ Pacing Issues (Drop-off Signals)",
+      retComment:"Comment", gapPanel:"⚡ Real Viewer Complaints",
+      ideasTitle:"🔥 New Video Ideas from Comments (6)", ideasSubtitle:"New themes inspired by viewer needs — not sequels",
+      ideaHook:"Hook", ideaCopyBtn:"Copy Idea", ideaCopied:"Copied",
+      channelHealth:"🩺 AI Channel Diagnosis", blindSpots:"🔦 Creator Blind Spots",
+      blindEvidence:"Evidence", blindAction:"Next Step",
+      viralDNA:"🧬 Viral DNA (Why Videos Perform)", emotionalTriggers:"Emotional Triggers", titlePattern:"Title Structure Pattern",
+      contentPillars:"📦 Content Pillars", perfHigh:"Strong", perfMid:"Average", perfLow:"Weak",
+      untapped:"🚀 Untapped Opportunities", copyTitleBtn:"📋 Copy Title",
+      formatExp:"🧪 Format Experiments to Try", whyFit:"Why it fits",
+      warningSignals:"⚠️ Warning Signals", urgHigh:"🔴 Urgent", urgMid:"🟡 Caution", urgLow:"🟢 Low", urgFix:"Fix",
+      buzzVideos:"Buzz Videos", channelScore:"Channel Score"
     },
     chart:{
       positive:"Positive/Empathy", request:"Requests/Q&A", friction:"Complaints", neutral:"Neutral/Other",
@@ -330,6 +374,14 @@ const L = {
       save:"&#x1F4BE; 저장", clear:"&#x1F5D1; 삭제",
       apiReady:"API 연결됨", apiMissing:"API 미설정", apiToggle:"API 설정",
       init:"URL을 입력하여 분석을 시작하세요.",
+      done:"✨ 분석 완료!", errOccurred:"오류가 발생했습니다.",
+      apiSaved:"✅ API 키 저장됨", apiCleared:"🗑 API 키 삭제됨",
+      stFetchComments:"댓글 가져오는 중... 🔍", stAnalyzing:"개 댓글 AI 심층 분석 중... 🤖",
+      stSearch:"YouTube 검색 중... 🔍", stCalc:"조회수/구독자 계산 중... 📊", stAiMarket:"AI 시장 분석 중... 🤖",
+      stFindCh:"채널 확인 중... 🔍", stFetchVids:"영상 데이터 가져오는 중... 📺", stAiChannel:"AI 채널 전략 분석 중... 🤖",
+      errInvalidUrl:"잘못된 YouTube URL입니다.", errNoComments:"댓글을 찾을 수 없습니다.",
+      errNoVideos:"영상을 찾을 수 없습니다.", errNoChannel:"채널을 찾을 수 없습니다.",
+      errNoKeyword:"키워드를 입력해주세요.", errNoChannelInput:"채널 URL 또는 핸들을 입력해주세요.",
       ph:{comment:"분석할 YouTube 영상 URL",keyword:"검색 키워드",channel:"채널 URL 또는 핸들"}
     },
     res:{
@@ -344,7 +396,21 @@ const L = {
       chStatus:"&#x1F4CA; 현황 분석", stagnation:"&#x267B;&#xFE0F; 매너리즘 징후", newFormat:"&#x1F4A1; 새 포맷 제안",
       recentPerf:"&#x1F4CB; 최근 영상", buzzScore:"버즈 스코어",
       wordsTitle:"&#x1F3F7;&#xFE0F; 키워드",
-      copyTitle:"제목 복사", copyIdea:"기획안 복사", copied:"복사됨 ✓", exportBtn:"&#x1F4CB; 리포트 복사"
+      copyTitle:"제목 복사", copyIdea:"기획안 복사", copied:"복사됨 ✓", exportBtn:"&#x1F4CB; 리포트 복사",
+      segmentTitle:"👥 시청자 세그먼트 분석", segmentEv:"대표 댓글",
+      contentGapTitle:"📭 콘텐츠 갭 (시청자가 원하지만 다루지 않은 주제)",
+      contentGapDemand:"수요", retentionTitle:"⏱️ 속도·길이 문제 (이탈 신호)",
+      retComment:"댓글", gapPanel:"⚡ 진짜 불만",
+      ideasTitle:"🔥 댓글에서 탄생한 새 기획안 (6개)", ideasSubtitle:"속편이 아닌 시청자 니즈 기반 새 주제",
+      ideaHook:"훅", ideaCopyBtn:"기획안 복사", ideaCopied:"복사됨",
+      channelHealth:"🩺 AI 채널 진단", blindSpots:"🔦 크리에이터 사각지대",
+      blindEvidence:"근거", blindAction:"다음 행동",
+      viralDNA:"🧬 바이럴 DNA (왜 잘되는가)", emotionalTriggers:"감정 트리거", titlePattern:"제목 구조 패턴",
+      contentPillars:"📦 콘텐츠 기둥", perfHigh:"잘됨", perfMid:"보통", perfLow:"저조",
+      untapped:"🚀 미개척 기회", copyTitleBtn:"📋 제목 복사",
+      formatExp:"🧪 시도할 새 포맷", whyFit:"왜 맞는가",
+      warningSignals:"⚠️ 경고 신호", urgHigh:"🔴 긴급", urgMid:"🟡 주의", urgLow:"🟢 낮음", urgFix:"해결책",
+      buzzVideos:"버즈 영상", channelScore:"채널 스코어"
     },
     chart:{
       positive:"긍정·공감", request:"요청·질문", friction:"불만·비판", neutral:"중립·기타",
@@ -361,6 +427,14 @@ const L = {
       save:"&#x1F4BE; Guardar", clear:"&#x1F5D1; Borrar",
       apiReady:"API Lista", apiMissing:"API No Config.", apiToggle:"Config. API",
       init:"Introduce una URL para comenzar.",
+      done:"✨ ¡Análisis completo!", errOccurred:"Ocurrió un error.",
+      apiSaved:"✅ Claves API guardadas", apiCleared:"🗑 Claves API eliminadas",
+      stFetchComments:"Obteniendo comentarios... 🔍", stAnalyzing:" comentarios en análisis IA... 🤖",
+      stSearch:"Buscando en YouTube... 🔍", stCalc:"Calculando vistas/suscriptores... 📊", stAiMarket:"IA analizando mercado... 🤖",
+      stFindCh:"Identificando canal... 🔍", stFetchVids:"Obteniendo datos de videos... 📺", stAiChannel:"IA analizando estrategia del canal... 🤖",
+      errInvalidUrl:"URL de YouTube no válida.", errNoComments:"No se encontraron comentarios.",
+      errNoVideos:"No se encontraron videos.", errNoChannel:"Canal no encontrado.",
+      errNoKeyword:"Por favor ingresa una palabra clave.", errNoChannelInput:"Por favor ingresa una URL de canal o handle.",
       ph:{comment:"URL de YouTube del video",keyword:"Palabra clave (ej. Rutina Vlog)",channel:"URL del canal o Handle"}
     },
     res:{
@@ -375,7 +449,21 @@ const L = {
       chStatus:"&#x1F4CA; Estado Actual", stagnation:"&#x267B;&#xFE0F; Estancamiento", newFormat:"&#x1F4A1; Nuevos Formatos",
       recentPerf:"&#x1F4CB; Rendimiento Reciente", buzzScore:"Buzz Score",
       wordsTitle:"&#x1F3F7;&#xFE0F; Palabras Clave",
-      copyTitle:"Copiar Título", copyIdea:"Copiar Plan", copied:"Copiado ✓", exportBtn:"&#x1F4CB; Copiar Reporte"
+      copyTitle:"Copiar Título", copyIdea:"Copiar Plan", copied:"Copiado ✓", exportBtn:"&#x1F4CB; Copiar Reporte",
+      segmentTitle:"👥 Segmentos de Audiencia", segmentEv:"Comentario Representativo",
+      contentGapTitle:"📭 Brechas de Contenido (Temas que la audiencia quiere pero no se cubrieron)",
+      contentGapDemand:"Demanda", retentionTitle:"⏱️ Problemas de Ritmo (Señales de Abandono)",
+      retComment:"Comentario", gapPanel:"⚡ Quejas Reales de la Audiencia",
+      ideasTitle:"🔥 Nuevas Ideas de Video (6)", ideasSubtitle:"Temas nuevos inspirados en las necesidades del espectador",
+      ideaHook:"Gancho", ideaCopyBtn:"Copiar Idea", ideaCopied:"Copiado",
+      channelHealth:"🩺 Diagnóstico IA del Canal", blindSpots:"🔦 Puntos Ciegos del Creador",
+      blindEvidence:"Evidencia", blindAction:"Próximo Paso",
+      viralDNA:"🧬 ADN Viral (Por Qué Funciona)", emotionalTriggers:"Disparadores Emocionales", titlePattern:"Patrón de Estructura de Título",
+      contentPillars:"📦 Pilares de Contenido", perfHigh:"Alto", perfMid:"Medio", perfLow:"Bajo",
+      untapped:"🚀 Oportunidades sin Explotar", copyTitleBtn:"📋 Copiar Título",
+      formatExp:"🧪 Experimentos de Formato", whyFit:"Por qué encaja",
+      warningSignals:"⚠️ Señales de Alerta", urgHigh:"🔴 Urgente", urgMid:"🟡 Atención", urgLow:"🟢 Bajo", urgFix:"Solución",
+      buzzVideos:"Videos Virales", channelScore:"Puntuación del Canal"
     },
     chart:{
       positive:"Positivo/Empatía", request:"Peticiones", friction:"Quejas", neutral:"Neutral",
@@ -426,7 +514,7 @@ function copyText(text,btn){
 
 window.copyText=copyText;
 
-function exportReport(txt,btn){ navigator.clipboard.writeText(txt).then(()=>{ const o=btn.innerHTML; btn.classList.add("copied"); btn.innerHTML="&#x2713; コピーしました"; setTimeout(()=>{ btn.innerHTML=o; btn.classList.remove("copied"); },2500); }); }
+function exportReport(txt,btn){ navigator.clipboard.writeText(txt).then(()=>{ const o=btn.innerHTML; btn.classList.add("copied"); btn.innerHTML="&#x2713; "+tl().res.copied; setTimeout(()=>{ btn.innerHTML=o; btn.classList.remove("copied"); },2500); }); }
 window.exportReport=exportReport;
 
 /* ===== GROQ API ===== */
@@ -459,9 +547,10 @@ Return ONLY valid JSON.\n${schema}`;
 
 /* ===== COMMENT ANALYSIS ===== */
 async function analyzeComment(url,keys){
+  const ui=tl().ui;
   const videoId=url.match(/(?:v=|\/)([0-9A-Za-z_-]{11}).*/)?.[1];
-  if(!videoId) throw new Error("無効なYouTube URLです。");
-  setStatus("コメントを取得中... 🔍");
+  if(!videoId) throw new Error(ui.errInvalidUrl);
+  setStatus(ui.stFetchComments);
   const comments=[],likes=[];
   let pageToken="";
   for(let i=0;i<10;i++){
@@ -472,12 +561,12 @@ async function analyzeComment(url,keys){
     if(!d.nextPageToken) break;
     pageToken=d.nextPageToken;
   }
-  if(!comments.length) throw new Error("コメントが見つかりませんでした。");
+  if(!comments.length) throw new Error(ui.errNoComments);
   let paired=comments.map((c,i)=>({c,l:likes[i]})).filter(x=>x.c.length>8&&x.c.length<400);
   paired.sort((a,b)=>b.l-a.l);
   const sample=[...paired.slice(0,60),...paired.slice(60).sort(()=>Math.random()-.5).slice(0,200)].map(x=>x.c);
   const text=sample.join("\n---\n").slice(0,13000);
-  setStatus(comments.length+"件のコメントをAIが深層分析中... 🤖");
+  setStatus(comments.length+ui.stAnalyzing);
 
   const schema=`{
   "buzz_score": 72,
@@ -566,7 +655,7 @@ ${text}`;
 
     // Viewer segments
     '<div class="panel">'+
-      '<div class="panel-title"><h3>👥 視聴者セグメント分析</h3></div>'+
+      '<div class="panel-title"><h3>'+r.segmentTitle+'</h3></div>'+
       '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px">'+
         (result.viewer_segments||[]).map(seg=>{
           const pct=Number(seg.size_pct)||0;
@@ -577,7 +666,7 @@ ${text}`;
             '</div>'+
             '<div style="height:4px;background:rgba(255,255,255,.06);border-radius:2px;margin-bottom:10px;overflow:hidden"><div style="width:'+pct+'%;height:100%;background:var(--ag);border-radius:2px"></div></div>'+
             '<div class="card-text" style="margin-bottom:8px">'+esc(seg.motive)+'</div>'+
-            evBlock(seg.evidence,"代表コメント")+
+            evBlock(seg.evidence,r.segmentEv)+
           '</div>';
         }).join("")+
       '</div>'+
@@ -590,20 +679,20 @@ ${text}`;
         '<div class="card-text">'+esc(result.audience_analysis?.psychological_motives||"")+'</div>'+
         '<h4 style="margin:20px 0 8px;font-size:13px;color:var(--text-sub)">'+r.demo+'</h4>'+
         barChart(result.audience_analysis?.demographic_distribution||{},demoColors)+
-        '<h4 style="margin:22px 0 10px;font-size:14px;font-weight:800;color:var(--blue)">📭 コンテンツギャップ（視聴者が求めているのに扱っていない話題）</h4>'+
+        '<h4 style="margin:22px 0 10px;font-size:14px;font-weight:800;color:var(--blue)">'+r.contentGapTitle+'</h4>'+
         '<div class="card-list">'+
           (result.content_gaps||[]).map(g=>
             '<div class="card">'+
               '<div style="font-size:14px;font-weight:700;color:var(--blue);margin-bottom:5px">'+esc(g.gap)+'</div>'+
-              '<div class="card-text" style="margin-bottom:8px">需要: '+esc(g.demand)+'</div>'+
-              evBlock(g.evidence,"視聴者コメント")+
+              '<div class="card-text" style="margin-bottom:8px">'+r.contentGapDemand+': '+esc(g.demand)+'</div>'+
+              evBlock(g.evidence,r.segmentEv)+
             '</div>'
           ).join("")+
         '</div>'+
       '</div>'+
 
       '<div class="panel">'+
-        '<div class="panel-title"><h3>⚡ 視聴者の不満・ツッコミ</h3></div>'+
+        '<div class="panel-title"><h3>'+r.gapPanel+'</h3></div>'+
         '<div class="card-list">'+
           (result.gaps||[]).map(g=>
             '<div class="card">'+
@@ -612,7 +701,7 @@ ${text}`;
             '</div>'
           ).join("")+
         '</div>'+
-        '<h4 style="margin:22px 0 10px;font-size:14px;font-weight:800;color:var(--warning)">⏱️ 尺・テンポの問題（離脱シグナル）</h4>'+
+        '<h4 style="margin:22px 0 10px;font-size:14px;font-weight:800;color:var(--warning)">'+r.retentionTitle+'</h4>'+
         '<div class="card-list">'+
           (result.retention_signals||[]).map(s=>
             '<div class="card" style="border-color:rgba(245,158,11,.2)">'+
@@ -620,7 +709,7 @@ ${text}`;
                 '<span style="font-size:11px;font-weight:800;padding:2px 8px;border-radius:20px;background:rgba(245,158,11,.12);color:'+retTypeColor(s.type)+';border:1px solid '+retTypeColor(s.type)+'">'+retLabel(s.type)+'</span>'+
               '</div>'+
               '<div class="card-text" style="margin-bottom:6px">'+esc(s.signal)+'</div>'+
-              evBlock(s.evidence,"コメント")+
+              evBlock(s.evidence,r.retComment)+
             '</div>'
           ).join("")+
         '</div>'+
@@ -629,11 +718,11 @@ ${text}`;
 
     // Ideas - full width
     '<div class="panel">'+
-      '<div class="panel-title"><h3>🔥 コメントから生まれた新企画案（6本）</h3><span style="font-size:11px;color:var(--text-sub)">この動画の続編ではなく、コメントが示す視聴者ニーズから発想した新テーマ</span></div>'+
+      '<div class="panel-title"><h3>'+r.ideasTitle+'</h3><span style="font-size:11px;color:var(--text-sub)">'+r.ideasSubtitle+'</span></div>'+
       '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px">'+
         (result.ideas||[]).map((id,i)=>{
           const evArr=Array.isArray(id.evidence)?id.evidence:id.evidence?[id.evidence]:[];
-          const planTxt=id.title+'\n\n企画の狙い: '+id.angle+(id.hook?'\nフック: '+id.hook:'');
+          const planTxt=id.title+'\n\n'+r.ideaHook+': '+id.angle+(id.hook?'\n'+r.ideaHook+': '+id.hook:'');
           return '<div class="card">'+
             '<div class="card-row">'+
               '<span class="card-title">'+(i+1)+'. '+esc(id.title)+'</span>'+
@@ -641,7 +730,7 @@ ${text}`;
             '</div>'+
             '<div class="card-text" style="margin-bottom:8px">'+esc(id.angle)+'</div>'+
             (id.hook?'<div style="padding:7px 12px;background:rgba(255,140,0,.08);border-radius:6px;font-size:12px;color:var(--accent2);margin-bottom:8px">🎣 '+esc(id.hook)+'</div>':'')+
-            '<button class="copy-title-btn" onclick="navigator.clipboard.writeText(decodeURIComponent(\''+encodeURIComponent(planTxt)+'\')).then(()=>{this.textContent=\'✓ コピー済み\';setTimeout(()=>this.textContent=\'📋 企画案をコピー\',2000)})">📋 '+r.copyIdea+'</button>'+
+            '<button class="copy-title-btn" onclick="navigator.clipboard.writeText(decodeURIComponent(\''+encodeURIComponent(planTxt)+'\')).then(()=>{this.textContent=\'✓ '+r.ideaCopied+'\';setTimeout(()=>this.textContent=\'📋 '+r.ideaCopyBtn+'\',2000)})">📋 '+r.copyIdea+'</button>'+
             evBlock(evArr,r.ideaEv)+
           '</div>';
         }).join("")+
@@ -651,14 +740,15 @@ ${text}`;
 
 /* ===== KEYWORD ANALYSIS ===== */
 async function analyzeKeyword(keyword,keys){
-  if(!keyword) throw new Error("キーワードを入力してください。");
-  setStatus("YouTube検索中... 🔍");
+  const ui=tl().ui;
+  if(!keyword) throw new Error(ui.errNoKeyword);
+  setStatus(ui.stSearch);
   const searchRes=await fetch("https://www.googleapis.com/youtube/v3/search?key="+keys.yt+"&q="+encodeURIComponent(keyword)+"&type=video&part=snippet&maxResults=30&order=relevance");
   const searchData=await searchRes.json();
-  if(!searchData.items?.length) throw new Error("動画が見つかりませんでした。");
+  if(!searchData.items?.length) throw new Error(ui.errNoVideos);
   const videoIds=searchData.items.map(i=>i.id.videoId).join(',');
   const channelIds=[...new Set(searchData.items.map(i=>i.snippet.channelId))].join(',');
-  setStatus("再生数/登録者数を計算中... 📊");
+  setStatus(ui.stCalc);
   const [vidRes,chRes]=await Promise.all([
     fetch("https://www.googleapis.com/youtube/v3/videos?key="+keys.yt+"&id="+videoIds+"&part=statistics"),
     fetch("https://www.googleapis.com/youtube/v3/channels?key="+keys.yt+"&id="+channelIds+"&part=statistics")
@@ -671,7 +761,7 @@ async function analyzeKeyword(keyword,keys){
     const views=parseInt(v.statistics.viewCount)||0, subs=chMap[s.channelId]||1;
     return{title:s.title,channel:s.channelTitle,views,subs,ratio:views/subs,thumb:s.thumbnails.medium.url};
   }).sort((a,b)=>b.ratio-a.ratio);
-  setStatus("AIが市場を分析中... 🤖");
+  setStatus(ui.stAiMarket);
   const schema='{"buzz_score":68,"market_trend":"Deep insight","word_cloud":["kw1","kw2","kw3","kw4","kw5","kw6","kw7","kw8"],"metrics":{"saturation":40,"opportunity":85},"blue_oceans":[{"title":"Blue Ocean title","reason":"Why demand exists"}],"red_oceans":["Saturated topic"]}';
   const dataText=analyzed.map(v=>"Title:"+v.title+"|Views:"+v.views+"|Subs:"+v.subs+"|Ratio:"+v.ratio.toFixed(1)).join("\n");
   const result=await groqAI("Analyze this keyword market data:\nKeyword: "+keyword+"\n\n"+dataText,schema,keys.llm);
@@ -705,14 +795,15 @@ async function analyzeKeyword(keyword,keys){
 
 /* ===== CHANNEL ANALYSIS ===== */
 async function analyzeChannel(input,keys){
-  if(!input) throw new Error("チャンネルURLまたはハンドル名を入力してください。");
-  setStatus("チャンネルを特定中... 🔍");
+  const ui=tl().ui;
+  if(!input) throw new Error(ui.errNoChannelInput);
+  setStatus(ui.stFindCh);
   const handle=(input.match(/@([a-zA-Z0-9_-]+)/)||[])[1]||input.replace("@","");
   const chSearchRes=await fetch("https://www.googleapis.com/youtube/v3/search?key="+keys.yt+"&q="+encodeURIComponent(handle)+"&type=channel&part=snippet&maxResults=1");
   const chSearchData=await chSearchRes.json();
-  if(!chSearchData.items?.length) throw new Error("チャンネルが見つかりませんでした。");
+  if(!chSearchData.items?.length) throw new Error(ui.errNoChannel);
   const channelId=chSearchData.items[0].id.channelId, chName=chSearchData.items[0].snippet.title;
-  setStatus("動画データを取得中... 📺");
+  setStatus(ui.stFetchVids);
   const chRes=await fetch("https://www.googleapis.com/youtube/v3/channels?key="+keys.yt+"&id="+channelId+"&part=contentDetails,statistics");
   const chData=await chRes.json();
   const uploadsId=chData.items[0].contentDetails.relatedPlaylists.uploads;
@@ -727,7 +818,7 @@ async function analyzeChannel(input,keys){
     return{title:s.title,views:parseInt(v.statistics.viewCount)||0};
   });
   const avgViews=Math.round(videos.reduce((sum,v)=>sum+v.views,0)/videos.length);
-  setStatus("AIがチャンネル戦略を分析中... 🤖");
+  setStatus(ui.stAiChannel);
 
   // Compute data patterns before AI call
   const sortedByViews = [...videos].sort((a,b)=>b.views-a.views);
@@ -793,7 +884,7 @@ Focus on:
     const ratio = v.views/avgViews;
     const bar = Math.round(v.views/maxV*100);
     const color = ratio>=2?"var(--accent)":ratio>=1?"var(--success)":"var(--text-sub)";
-    const badge = ratio>=2?'<span style="font-size:10px;background:rgba(255,68,0,.2);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:6px;font-weight:800">🔥 バズ</span>':ratio>=1?'<span style="font-size:10px;background:rgba(16,185,129,.1);color:var(--success);padding:1px 6px;border-radius:4px;margin-left:6px">↑ 好調</span>':'';
+    const badge = ratio>=2?'<span style="font-size:10px;background:rgba(255,68,0,.2);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:6px;font-weight:800">🔥 '+r.urgHigh.replace('🔴 ','')+'</span>':ratio>=1?'<span style="font-size:10px;background:rgba(16,185,129,.1);color:var(--success);padding:1px 6px;border-radius:4px;margin-left:6px">↑ '+r.perfHigh+'</span>':'';
     return '<div style="padding:10px 0;border-bottom:1px solid var(--panel-border)">'+
       '<div style="font-size:13px;color:var(--text);margin-bottom:5px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden">'+esc(v.title)+badge+'</div>'+
       '<div style="display:grid;grid-template-columns:1fr 80px;gap:8px;align-items:center">'+
@@ -807,8 +898,8 @@ Focus on:
     '<div class="scorecard">'+scoreRing(score,scoreColor)+
       '<div class="scorecard-info">'+
         '<h3>'+esc(chName)+'</h3>'+
-        '<p style="color:var(--text-sub);font-size:12px">'+Number(subs).toLocaleString()+' '+r.subs+' &nbsp;·&nbsp; '+avgViews.toLocaleString()+' '+r.avgViews+' &nbsp;·&nbsp; 🔥 バズ動画 '+buzzVideos.length+'/'+videos.length+'本</p>'+
-        '<div class="score-tags"><span class="score-tag '+(score>=70?'good':'warn')+'">チャンネルスコア '+score+'/100</span></div>'+
+        '<p style="color:var(--text-sub);font-size:12px">'+Number(subs).toLocaleString()+' '+r.subs+' &nbsp;·&nbsp; '+avgViews.toLocaleString()+' '+r.avgViews+' &nbsp;·&nbsp; 🔥 '+r.buzzVideos+' '+buzzVideos.length+'/'+videos.length+'</p>'+
+        '<div class="score-tags"><span class="score-tag '+(score>=70?'good':'warn')+'">'+r.channelScore+' '+score+'/100</span></div>'+
       '</div>'+
     '</div>'+
 
@@ -816,15 +907,15 @@ Focus on:
 
     // Channel health + blind spots
     '<div class="panel">'+
-      '<div class="panel-title"><h3>🩺 AIチャンネル診断</h3></div>'+
+      '<div class="panel-title"><h3>'+r.channelHealth+'</h3></div>'+
       '<div class="card-text" style="margin-bottom:20px;font-size:14px;line-height:1.7">'+esc(result.channel_health_summary||"")+'</div>'+
-      '<h4 style="color:var(--accent);margin-bottom:12px;font-size:14px;font-weight:800">🔦 クリエイターが気づいていない盲点</h4>'+
+      '<h4 style="color:var(--accent);margin-bottom:12px;font-size:14px;font-weight:800">'+r.blindSpots+'</h4>'+
       '<div class="card-list">'+
         (result.creator_blind_spots||[]).map(b=>
           '<div class="card" style="border-color:rgba(255,68,0,.2);background:rgba(255,68,0,.04)">'+
             '<div style="font-size:14px;font-weight:800;color:var(--text);margin-bottom:6px">'+esc(b.blind_spot)+'</div>'+
-            '<div style="font-size:12px;color:var(--text-sub);margin-bottom:10px">根拠: '+esc(b.evidence)+'</div>'+
-            '<div style="padding:8px 12px;background:rgba(16,185,129,.08);border-radius:6px;font-size:12px;color:var(--success);font-weight:600">▶ 次の一手: '+esc(b.action)+'</div>'+
+            '<div style="font-size:12px;color:var(--text-sub);margin-bottom:10px">'+r.blindEvidence+': '+esc(b.evidence)+'</div>'+
+            '<div style="padding:8px 12px;background:rgba(16,185,129,.08);border-radius:6px;font-size:12px;color:var(--success);font-weight:600">▶ '+r.blindAction+': '+esc(b.action)+'</div>'+
           '</div>'
         ).join("")+
       '</div>'+
@@ -833,25 +924,25 @@ Focus on:
     // Viral DNA + content pillars side by side
     '<div class="grid-2">'+
       '<div class="panel">'+
-        '<div class="panel-title"><h3>🧬 バズのDNA（なぜ伸びるのか）</h3></div>'+
+        '<div class="panel-title"><h3>'+r.viralDNA+'</h3></div>'+
         '<div style="padding:14px;background:rgba(255,68,0,.06);border:1px solid rgba(255,68,0,.2);border-radius:10px;margin-bottom:16px">'+
           '<div style="font-size:13px;color:var(--soft);line-height:1.65">'+esc((result.viral_dna||{}).what_actually_works||"")+'</div>'+
         '</div>'+
         '<div style="margin-bottom:12px">'+
-          '<div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-sub);margin-bottom:8px">感情トリガー</div>'+
+          '<div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-sub);margin-bottom:8px">'+r.emotionalTriggers+'</div>'+
           '<div>'+(((result.viral_dna||{}).emotional_triggers)||[]).map(t=>'<span class="chip">'+esc(t)+'</span>').join("")+'</div>'+
         '</div>'+
         '<div style="margin-top:14px;padding:10px 14px;background:rgba(139,92,246,.08);border-left:3px solid var(--violet);border-radius:0 6px 6px 0">'+
-          '<div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--violet);margin-bottom:4px">タイトル構造のパターン</div>'+
+          '<div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--violet);margin-bottom:4px">'+r.titlePattern+'</div>'+
           '<div style="font-size:13px;color:var(--soft)">'+esc((result.viral_dna||{}).thumbnail_pattern||"")+'</div>'+
         '</div>'+
       '</div>'+
       '<div class="panel">'+
-        '<div class="panel-title"><h3>📦 コンテンツの柱</h3></div>'+
+        '<div class="panel-title"><h3>'+r.contentPillars+'</h3></div>'+
         '<div class="card-list">'+
           (result.content_pillars||[]).map(p=>{
             const perfColor=p.performance==="high"?"var(--success)":p.performance==="medium"?"var(--warning)":"var(--text-sub)";
-            const perfLabel=p.performance==="high"?"好調":"medium"===p.performance?"普通":"低調";
+            const perfLabel=p.performance==="high"?r.perfHigh:"medium"===p.performance?r.perfMid:r.perfLow;
             return '<div class="card">'+
               '<div class="card-row">'+
                 '<span style="font-size:14px;font-weight:800;color:var(--text)">'+esc(p.pillar)+'</span>'+
@@ -868,28 +959,28 @@ Focus on:
     // Untapped opportunities + format experiments
     '<div class="grid-2">'+
       '<div class="panel">'+
-        '<div class="panel-title"><h3>🚀 まだ掘り起こせていない機会</h3></div>'+
+        '<div class="panel-title"><h3>'+r.untapped+'</h3></div>'+
         '<div class="card-list">'+
           (result.untapped_opportunities||[]).map((o,i)=>
             '<div class="card">'+
               '<div class="card-title">'+esc(o.opportunity)+'</div>'+
               '<div class="card-text" style="margin-bottom:10px">'+esc(o.reason)+'</div>'+
               '<div style="padding:9px 12px;background:rgba(255,68,0,.07);border-radius:8px;font-size:13px;font-weight:700;color:var(--accent2)">'+esc(o.first_video_title)+'</div>'+
-              '<button class="copy-title-btn" onclick="copyText(decodeURIComponent(\''+encodeURIComponent(o.first_video_title||"")+'\'),this)">📋 タイトルをコピー</button>'+
+              '<button class="copy-title-btn" onclick="copyText(decodeURIComponent(\''+encodeURIComponent(o.first_video_title||"")+'\'),this)">'+r.copyTitleBtn+'</button>'+
             '</div>'
           ).join("")+
         '</div>'+
       '</div>'+
       '<div class="panel">'+
-        '<div class="panel-title"><h3>🧪 試すべき新フォーマット</h3></div>'+
+        '<div class="panel-title"><h3>'+r.formatExp+'</h3></div>'+
         '<div class="card-list">'+
           (result.format_experiments||[]).map(f=>
             '<div class="card">'+
               '<div class="card-row"><span class="card-title">'+esc(f.format)+'</span></div>'+
               '<div class="card-text" style="margin-bottom:6px">'+esc(f.concept)+'</div>'+
-              '<div style="font-size:12px;color:var(--text-sub);margin-bottom:10px">なぜ合うか: '+esc(f.why_it_fits)+'</div>'+
+              '<div style="font-size:12px;color:var(--text-sub);margin-bottom:10px">'+r.whyFit+': '+esc(f.why_it_fits)+'</div>'+
               '<div style="padding:9px 12px;background:rgba(255,68,0,.07);border-radius:8px;font-size:13px;font-weight:700;color:var(--accent2)">'+esc(f.title_example)+'</div>'+
-              '<button class="copy-title-btn" onclick="copyText(decodeURIComponent(\''+encodeURIComponent(f.title_example||"")+'\'),this)">📋 タイトルをコピー</button>'+
+              '<button class="copy-title-btn" onclick="copyText(decodeURIComponent(\''+encodeURIComponent(f.title_example||"")+'\'),this)">'+r.copyTitleBtn+'</button>'+
             '</div>'
           ).join("")+
         '</div>'+
@@ -899,14 +990,14 @@ Focus on:
     // Warning signals + performance table
     '<div class="grid-2">'+
       '<div class="panel">'+
-        '<div class="panel-title"><h3>⚠️ 警戒シグナル</h3></div>'+
+        '<div class="panel-title"><h3>'+r.warningSignals+'</h3></div>'+
         '<div class="card-list">'+
           (result.warning_signals||[]).map(w=>{
             const urg=w.urgency==="high"?"var(--danger)":w.urgency==="medium"?"var(--warning)":"var(--text-sub)";
-            const urgLabel=w.urgency==="high"?"🔴 緊急":"medium"===w.urgency?"🟡 注意":"🟢 低";
+            const urgLabel=w.urgency==="high"?r.urgHigh:"medium"===w.urgency?r.urgMid:r.urgLow;
             return '<div class="card" style="border-color:rgba(239,68,68,.2)">'+
               '<div class="card-row"><span style="font-size:14px;font-weight:700;color:var(--text)">'+esc(w.signal)+'</span><span style="font-size:11px;color:'+urg+';white-space:nowrap">'+urgLabel+'</span></div>'+
-              '<div style="margin-top:8px;padding:8px 12px;background:rgba(239,68,68,.06);border-radius:6px;font-size:12px;color:#fca5a5">対策: '+esc(w.fix)+'</div>'+
+              '<div style="margin-top:8px;padding:8px 12px;background:rgba(239,68,68,.06);border-radius:6px;font-size:12px;color:#fca5a5">'+r.urgFix+': '+esc(w.fix)+'</div>'+
             '</div>';
           }).join("")+
         '</div>'+
@@ -930,8 +1021,8 @@ async function runAnalysis(){
     if(mode==="comment") await analyzeComment(input,keys);
     else if(mode==="keyword") await analyzeKeyword(input,keys);
     else await analyzeChannel(input,keys);
-    setStatus("✨ 分析完了！");
-  }catch(e){ showError(e.message); setStatus("エラーが発生しました。",true); }
+    setStatus(tl().ui.done);
+  }catch(e){ showError(e.message); setStatus(tl().ui.errOccurred,true); }
   finally{ setLoading(false); }
 }
 
@@ -974,11 +1065,11 @@ $("saveApiBtn").addEventListener("click",()=>{
   const yt=$("ytApiInput").value.trim(), llm=$("llmApiInput").value.trim();
   if(yt) localStorage.setItem("ciq_yt",yt);
   if(llm) localStorage.setItem("ciq_llm",llm);
-  updateApiState(); $("apiPanel").classList.remove("open"); setStatus("✅ APIキーを保存しました");
+  updateApiState(); $("apiPanel").classList.remove("open"); setStatus(tl().ui.apiSaved);
 });
 $("clearApiBtn").addEventListener("click",()=>{
   localStorage.removeItem("ciq_yt"); localStorage.removeItem("ciq_llm");
-  updateApiState(); setStatus("🗑 APIキーを削除しました");
+  updateApiState(); setStatus(tl().ui.apiCleared);
 });
 $("analyzeBtn").addEventListener("click",runAnalysis);
 $("urlInput").addEventListener("keydown",e=>{ if(e.key==="Enter") runAnalysis(); });
